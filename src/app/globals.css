@@ -239,6 +239,24 @@ body::before {
   background: linear-gradient(to right, var(--gold), transparent);
 }
 
+/* page entrances. these used to be framer-motion, which shipped a whole
+   animation library to every page for what is a fade and a 12px rise. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.anim-rise { animation: rise 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+.anim-fade { animation: fade 0.4s ease-out both; }
+.anim-pop { animation: pop 0.22s ease-out both; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

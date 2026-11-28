@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { RESUMES } from "@/data/resumes";
 
 export default function ResumeModal({
@@ -31,27 +30,19 @@ export default function ResumeModal({
   if (!isOpen) return null;
 
   return (
-    <AnimatePresence>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="resume"
         className="fixed inset-0 z-[100] flex items-center justify-center px-3 sm:px-6"
       >
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+        <div
           onClick={onClose}
-          className="absolute inset-0 bg-ink/45 backdrop-blur-sm cursor-pointer"
+          className="anim-fade absolute inset-0 bg-ink/45 backdrop-blur-sm cursor-pointer"
         />
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.97, y: 16 }}
-          transition={{ duration: 0.22 }}
-          className="relative w-full max-w-3xl max-h-[88vh] bg-surface border border-rule-strong rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+        <div
+          className="anim-pop relative w-full max-w-3xl max-h-[88vh] bg-surface border border-rule-strong rounded-2xl shadow-2xl flex flex-col overflow-hidden"
         >
           <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-rule">
             <div>
@@ -135,8 +126,7 @@ export default function ResumeModal({
               or just email me →
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </AnimatePresence>
   );
 }

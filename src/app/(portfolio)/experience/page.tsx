@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, type Variants, type Easing } from "framer-motion";
 import ScrambleText from "@/components/ScrambleText";
 import SceneArt, { CornerDragon } from "@/components/SceneArt";
 
@@ -70,14 +67,9 @@ const experience: Job[] = [
 ];
 
 export default function Experience() {
-  const easing: Easing = [0.25, 0.1, 0.25, 1];
-  const fade: Variants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easing } },
-  };
 
   return (
-    <motion.main initial="hidden" animate="visible" variants={fade} className="relative">
+    <main className="anim-rise relative">
       <CornerDragon page="work" />
 
       <div className="relative z-10 flex items-center gap-3 mb-4">
@@ -154,6 +146,6 @@ export default function Experience() {
       {/* this page runs short, so there was a dead band between the last card
           and the footer. */}
       <SceneArt className="mt-16" />
-    </motion.main>
+    </main>
   );
 }

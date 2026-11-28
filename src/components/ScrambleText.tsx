@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
 
 const CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
 
@@ -16,7 +15,24 @@ export default function ScrambleText({
 }) {
   const [displayText, setDisplayText] = useState(text);
   const containerRef = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-50px" });
+  const [isInView, setInView] = useState(false);
+
+  // starts once the text is on screen, then stops watching
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "-50px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   
   useEffect(() => {
     if (!isInView) return;
@@ -57,14 +73,8 @@ export default function ScrambleText({
   }, [text, isInView, scrambleDelay]);
 
   return (
-    <motion.span 
-      ref={containerRef} 
-      className={className}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
+    <span ref={containerRef} className={`anim-fade ${className}`}>
       {displayText}
-    </motion.span>
+    </span>
   );
 }

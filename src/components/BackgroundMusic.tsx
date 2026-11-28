@@ -15,8 +15,15 @@ export default function BackgroundMusic() {
     if (!audio) return;
     const controller = createMusic({ audio, doc: document, onMode: setMode });
     music.current = controller;
-    controller.begin();
-    return () => controller.destroy();
+    // wait for the page itself to finish loading, so the song never competes
+    // with the first paint for bandwidth
+    const go = () => controller.begin();
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      controller.destroy();
+    };
   }, []);
 
   const playing = mode !== "off";
@@ -24,7 +31,7 @@ export default function BackgroundMusic() {
 
   return (
     <div className="fixed bottom-6 right-6 z-[60]">
-      <audio ref={audioRef} src="/bg-music.mp3" preload="metadata" />
+      <audio ref={audioRef} src="/bg-music.mp3" preload="none" />
 
       <style>{`
         @keyframes bounce-bar {

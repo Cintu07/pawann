@@ -5,5 +5,8 @@ import Home from "./HomeClient";
 export const metadata = { alternates: { canonical: "/" } };
 
 export default async function Page() {
-  return <Home posts={await getPosts()} />;
+  // the home page only lists titles and dates. handing the client component the
+  // whole post objects serialised every post's full text into this page's html.
+  const posts = (await getPosts()).map(({ title, slug, date }) => ({ title, slug, date }));
+  return <Home posts={posts} />;
 }

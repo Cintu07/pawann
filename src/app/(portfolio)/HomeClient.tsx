@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants, type Easing } from "framer-motion";
 import { SiSpotify } from "react-icons/si";
 import useSWR from "swr";
 import ScrambleText from "@/components/ScrambleText";
 import SceneArt from "@/components/SceneArt";
 import { Draggable, useArt } from "@/components/ArtTuner";
-import type { BlogPost } from "./blog/data";
 import { featured } from "@/data/projects";
 
 // posts are read from the blog and link there; /blog redirects too, see next.config.ts
@@ -59,16 +57,11 @@ function VisitorCount() {
   );
 }
 
-export default function Home({ posts }: { posts: BlogPost[] }) {
+export default function Home({ posts }: { posts: { title: string; slug: string; date: string }[] }) {
   const { pos: pagoda } = useArt("pagoda");
-  const easing: Easing = [0.25, 0.1, 0.25, 1];
-  const fade: Variants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: easing } },
-  };
 
   return (
-    <motion.main initial="hidden" animate="visible" variants={fade} className="w-full relative">
+    <main className="anim-rise w-full relative">
       <div className="relative">
         {/* ---------------- bio ---------------- */}
         {/* the pagoda is anchored to this block, not to the page, so it ends
@@ -202,6 +195,6 @@ export default function Home({ posts }: { posts: BlogPost[] }) {
         {/* closes the page out, right above the footer */}
         <SceneArt className="mt-16" />
       </div>
-    </motion.main>
+    </main>
   );
 }

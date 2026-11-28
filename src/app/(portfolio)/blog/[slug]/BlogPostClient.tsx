@@ -1,15 +1,34 @@
 "use client";
 
-import { motion, type Variants, type Easing } from "framer-motion";
 import Link from "next/link";
 import { ChevronLeft, Clock } from "lucide-react";
 import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
+import c from "react-syntax-highlighter/dist/esm/languages/prism/c";
+import cpp from "react-syntax-highlighter/dist/esm/languages/prism/cpp";
+import go from "react-syntax-highlighter/dist/esm/languages/prism/go";
+import javascript from "react-syntax-highlighter/dist/esm/languages/prism/javascript";
+import json from "react-syntax-highlighter/dist/esm/languages/prism/json";
+import nasm from "react-syntax-highlighter/dist/esm/languages/prism/nasm";
+import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
+import rust from "react-syntax-highlighter/dist/esm/languages/prism/rust";
+import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { BlogPost } from "../data";
 import { CAPTION_MARK } from "@/lib/blog-caption";
+
+// the full Prism build carries ~300 grammars and every blog post paid for all of
+// them. these are the languages the posts actually use, plus the obvious
+// neighbours. anything else renders as plain monospace, unhighlighted.
+const LANGS = { bash, c, cpp, go, javascript, json, nasm, python, rust, typescript };
+for (const [name, grammar] of Object.entries(LANGS)) SyntaxHighlighter.registerLanguage(name, grammar);
+const ALIAS: Record<string, string> = {
+  sh: "bash", shell: "bash", zsh: "bash", cuda: "cpp", cu: "cpp", "c++": "cpp", h: "c",
+  py: "python", rs: "rust", js: "javascript", ts: "typescript", asm: "nasm",
+};
 
 /** copies a code block. always visible on touch screens, on hover from md up */
 function CopyButton({ text }: { text: string }) {
@@ -37,22 +56,9 @@ function CopyButton({ text }: { text: string }) {
 
 export default function BlogPostClient({ post }: { post: BlogPost }) {
   const minutes = post.minutes ?? Math.max(1, Math.ceil(post.content.trim().split(/\s+/).length / 225));
-  const customEasing: Easing = [0.25, 0.1, 0.25, 1];
-  const fade: Variants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.8, ease: customEasing } 
-    }
-  };
 
   return (
-    <motion.article
-      initial="hidden"
-      animate="visible"
-      variants={fade}
-      className="max-w-[700px] mx-auto w-full pb-20"
+    <article className="anim-rise max-w-[700px] mx-auto w-full pb-20"
     >
       <Link href="/blog" className="inline-flex items-center gap-2 text-[12px] font-mono text-ink-faint hover:text-gold transition-colors uppercase tracking-[0.2em] mb-12">
         <ChevronLeft className="w-4 h-4" /> Back to blog
@@ -130,7 +136,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
                 <div className="group relative my-8 rounded-xl overflow-hidden border border-rule shadow-2xl bg-[#0d0d0d]">
                     <CopyButton text={String(children).replace(/\n$/, '')} />
                     <SyntaxHighlighter
-                        language={match ? match[1] : 'text'}
+                        language={match ? (ALIAS[match[1]] ?? match[1]) : 'text'}
                         style={vscDarkPlus}
                         PreTag="div"
                         codeTagProps={{
@@ -186,6 +192,6 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
           {post.content}
         </ReactMarkdown>
       </div>
-    </motion.article>
+    </article>
   );
 }

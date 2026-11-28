@@ -1,19 +1,10 @@
-"use client";
-
-import { motion, type Variants, type Easing } from "framer-motion";
 import ScrambleText from "@/components/ScrambleText";
 import SceneArt, { CornerDragon } from "@/components/SceneArt";
 import type { Repo } from "@/lib/github";
 
-const easing: Easing = [0.25, 0.1, 0.25, 1];
-const fade: Variants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easing } },
-};
-
 export default function ProjectsClient({ repos }: { repos: Repo[] }) {
   return (
-    <motion.main initial="hidden" animate="visible" variants={fade} className="w-full relative">
+    <main className="anim-rise w-full relative">
       <CornerDragon page="projects" />
 
       <h1 className="relative z-10 text-[26px] sm:text-[30px] font-semibold text-ink tracking-tight leading-none mb-3">
@@ -59,6 +50,6 @@ export default function ProjectsClient({ repos }: { repos: Repo[] }) {
       </ul>
 
       <SceneArt className="mt-16" />
-    </motion.main>
+    </main>
   );
 }

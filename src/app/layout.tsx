@@ -78,7 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const cabinetGrotesk = localFont({
-  src: '../../public/fonts/CabinetGrotesk-Variable.ttf',
+  src: '../../public/fonts/CabinetGrotesk-Variable.woff2',
   variable: '--font-cabinet',
 });
 

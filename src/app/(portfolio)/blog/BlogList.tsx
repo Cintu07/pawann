@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, type Variants, type Easing } from "framer-motion";
 import Link from "next/link";
 import type { BlogPost } from "./data";
 
@@ -10,22 +7,9 @@ function getReadingTime({ content, minutes: known }: BlogPost): string {
 }
 
 export default function BlogList({ posts }: { posts: BlogPost[] }) {
-  const customEasing: Easing = [0.25, 0.1, 0.25, 1];
-  const fade: Variants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.8, ease: customEasing } 
-    }
-  };
 
   return (
-    <motion.main
-      initial="hidden"
-      animate="visible"
-      variants={fade}
-      className="max-w-[700px] mx-auto w-full"
+    <main className="anim-rise max-w-[700px] mx-auto w-full"
     >
       <div className="flex items-center gap-3 mb-12">
         <div className="h-[2px] w-6 bg-gradient-to-r from-neutral-300 to-transparent rounded" />
@@ -81,7 +65,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
           );
         })}
       </div>
-    </motion.main>
+    </main>
   );
 }
 

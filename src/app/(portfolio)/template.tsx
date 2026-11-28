@@ -1,16 +1,5 @@
-"use client";
-
-import { motion } from "framer-motion";
-
+// every page already rises in on its own (anim-rise), so this only gives the
+// route a wrapper. it used to run a second framer-motion fade on top.
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ ease: "easeOut", duration: 0.3 }}
-      className="w-full flex-1 flex flex-col"
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="w-full flex-1 flex flex-col">{children}</div>;
 }
