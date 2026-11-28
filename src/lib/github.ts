@@ -5,7 +5,7 @@
 // unauthenticated search is 10 req/min per ip. with revalidate at an hour
 // that is nowhere near it. set GITHUB_TOKEN in the env and it lifts to 30.
 
-import { notes, projectCopy } from "@/data/notes";
+import { featured as FEATURED, notes, projectCopy } from "@/data/notes";
 
 const USER = "Cintu07";
 const REVALIDATE = 3600;
@@ -66,8 +66,11 @@ type SearchItem = {
 };
 
 export type Contributions = {
+  /** the hand-picked ones, in the order of FEATURED in data/notes.ts */
+  featured: (Contribution & { stars: number })[];
+  /** everything else merged or open, grouped by repo */
   groups: RepoGroup[];
-  counts: { merged: number; open: number; closed: number; prs: number; issues: number; repos: number };
+  counts: { merged: number; open: number; prs: number; issues: number; repos: number };
   live: boolean;
 };
 
@@ -75,15 +78,23 @@ export type Contributions = {
 const HIDE_CONTRIBUTIONS = new Set(["graphify-labs/graphify"]);
 
 export async function getContributions(): Promise<Contributions> {
-  const data = await gh<{ items: SearchItem[] }>(
-    `https://api.github.com/search/issues?q=author:${USER}&per_page=100&sort=created&order=desc`
+  // my own repos and org are left out in the query itself. search caps a page at
+  // 100 and there are more than that, so read two pages. one page used to drop
+  // the oldest work without saying so.
+  const q = `author:${USER}+-user:${USER}+-user:phimemory`;
+  const pages = await Promise.all(
+    [1, 2].map((page) =>
+      gh<{ items: SearchItem[] }>(
+        `https://api.github.com/search/issues?q=${q}&per_page=100&page=${page}&sort=created&order=desc`
+      )
+    )
   );
 
-  if (!data?.items?.length) {
-    return { groups: [], counts: { merged: 0, open: 0, closed: 0, prs: 0, issues: 0, repos: 0 }, live: false };
+  if (!pages[0]?.items?.length) {
+    return { featured: [], groups: [], counts: { merged: 0, open: 0, prs: 0, issues: 0, repos: 0 }, live: false };
   }
 
-  const items: Contribution[] = data.items
+  const all: Contribution[] = pages.flatMap((p) => p?.items ?? [])
     .map((i) => {
       const repo = i.repository_url.replace("https://api.github.com/repos/", "");
       const kind: Kind = i.pull_request ? "pr" : "issue";
@@ -101,11 +112,21 @@ export async function getContributions(): Promise<Contributions> {
         note: notes[`${repo}#${i.number}`],
       };
     })
-    // my own repos are not contributions, and repos i'd rather not list are left out
-    .filter((i) => !i.repo.startsWith(`${USER}/`) && !HIDE_CONTRIBUTIONS.has(i.repo.toLowerCase()));
+    // my own repos are not contributions, and repos i'd rather not list are left out.
+    // closed pull requests stay on github, the site shows what landed or is in review.
+    .filter(
+      (i) =>
+        !i.repo.startsWith(`${USER}/`) &&
+        !HIDE_CONTRIBUTIONS.has(i.repo.toLowerCase()) &&
+        !(i.kind === "pr" && i.state === "closed")
+    );
+
+  const key = (i: Contribution) => `${i.repo}#${i.num}`;
+  const picked = new Set(FEATURED);
+  const items = all.filter((i) => !picked.has(key(i)));
 
   // stars per repo, so the strongest names sort to the top
-  const repoNames = [...new Set(items.map((i) => i.repo))];
+  const repoNames = [...new Set(all.map((i) => i.repo))];
   const starEntries = await Promise.all(
     repoNames.map(async (r) => {
       const meta = await gh<{ stargazers_count: number }>(`https://api.github.com/repos/${r}`);
@@ -127,17 +148,25 @@ export async function getContributions(): Promise<Contributions> {
           return b.date.localeCompare(a.date);
         }),
     }))
+    // a repo whose only work is featured has nothing left for the list below
+    .filter((g) => g.items.length > 0)
     .sort((a, b) => b.stars - a.stars);
 
+  const byKey = new Map(all.map((i) => [key(i), i]));
+  const featured = FEATURED.flatMap((k) => {
+    const i = byKey.get(k);
+    return i ? [{ ...i, stars: stars[i.repo] ?? 0 }] : [];
+  });
+
   return {
+    featured,
     groups,
     counts: {
-      merged: items.filter((i) => i.state === "merged" && i.kind === "pr").length,
-      open: items.filter((i) => i.state === "open").length,
-      closed: items.filter((i) => i.state === "closed").length,
-      prs: items.filter((i) => i.kind === "pr").length,
-      issues: items.filter((i) => i.kind === "issue").length,
-      repos: groups.length,
+      merged: all.filter((i) => i.state === "merged" && i.kind === "pr").length,
+      open: all.filter((i) => i.state === "open").length,
+      prs: all.filter((i) => i.kind === "pr").length,
+      issues: all.filter((i) => i.kind === "issue").length,
+      repos: repoNames.length,
     },
     live: true,
   };

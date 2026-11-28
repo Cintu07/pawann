@@ -2,7 +2,53 @@
 // this file is only the part the api cannot know: what the bug actually was.
 // keyed by "owner/repo#number". anything without an entry just shows its title.
 
+// the pull requests i'd want someone to read first, in this order. everything
+// else merged or open sits behind "show more", and closed ones stay on github.
+export const featured: string[] = [
+  "tinygrad/tinygrad#18649",
+  "trymirai/uzu#868",
+  "apache/arrow-rs#10995",
+  "HelixDB/helix-db#1075",
+  "apache/arrow-rs#11318",
+  "tinygrad/tinygrad#18033",
+  "tinygrad/tinygrad#18288",
+  "HelixDB/helix-db#1086",
+  "tinygrad/tinygrad#18028",
+  "tinygrad/tinygrad#18063",
+  "trymirai/uzu#866",
+  "apache/arrow-rs#11070",
+  "apache/arrow-rs#10981",
+  "HelixDB/helix-db#1050",
+  "rux-lang/Rux#34",
+  "supermemoryai/supermemory#1164",
+  // still in review
+  "luminal-ai/luminal#711",
+  "supermemoryai/company-brain#28",
+]
+
 export const notes: Record<string, string> = {
+  "tinygrad/tinygrad#18028":
+    "relu6 was relu(x) - relu(x-6), which cancels once a float can't tell x from x-6. in float16 it returned 8 at 8192 and 0 at 32768. the test only sampled -2 to 2, so it never reached the range where it broke. merged by geohot.",
+  "tinygrad/tinygrad#18063":
+    "the same cancellation in hardsigmoid: float16 returned 2 at 8192 and 0 from 16384, and inf gave nan where torch gives 1. clamping the top instead of subtracting fixed it and went from 16 uops to 11. merged by geohot.",
+  "trymirai/uzu#866":
+    "every registry model panicked on the cpu backend with \"not implemented\", because the cpu embedding and norm kernels had no hadamard rotation. cpu is the reference the metal kernels get tested against, so the fused metal paths had no correctness test at all until this.",
+  "HelixDB/helix-db#1086":
+    "typo-tolerant keyword search that still ranks with bm25. scored on their own, a junk word beat the right one by 355x on a 202 document test, because bm25 favours rare words and people misspell common ones. the fix scores close words off the most common one, the way lucene does.",
+  "apache/arrow-rs#11070":
+    "FixedSizeListArray::value_offset cast its offset to i32, so past i32::MAX child values it went negative and the avro encoder panicked writing the batch. deprecated it and moved every caller to usize math.",
+  "tinygrad/tinygrad#18649":
+    "a paid bounty, merged by geohot. custom_kernel only worked with the scalar last, because every backend launcher packed buffers before scalars instead of following the kernel's signature, and on cpu that segfaulted. fixed once at the root for every backend, then ran all 120 argument orders on cpu, cl and the amd mock.",
+  "trymirai/uzu#868":
+    "qwen3.5 answered \"!!!!!!!!\" on the cpu backend. the deltanet kernels read f32 buffers as bf16, so in layer 0 the norm gate jumped from 0.27 to 8.7e35 and every layer after it output zero. the test that should have caught it only ran on metal, so now it runs on every backend.",
+  "apache/arrow-rs#11318":
+    "two view lengths were added as u32, so a pair past u32::MAX wrapped before the size check saw it, and concat returned an empty value where the data should be. the test concatenates two 2 GiB elements.",
+  "tinygrad/tinygrad#18033":
+    "with 70,000 tied maxima in half precision, the tie count overflowed to inf and every gradient came out 0. torch gives 1.43e-05. the fix counts in the accumulation dtype, like the branch right below it already did.",
+  "luminal-ai/luminal#711":
+    "129 of 387 cuda device tests failed on my rtx 5060, because kernels shipped as ptx the driver refused. compiling a cubin for the real arch fixed it and woke up an sm_80 branch that had never compiled, which broke on nan, so i fixed that too. 385 of 387 pass now.",
+  "supermemoryai/company-brain#28":
+    "a security fix, reported privately first. the mcp connect callback never checked who came back from the provider, so anyone who opened the approval link could attach their account to someone else's connection.",
   "apache/arrow-rs#10981":
     "concat narrowed the combined value length with an unchecked `as i32`, so a caller-controlled element width wrapped negative. the fallible pattern it needed was already in use directly above it in the same function.",
   "apache/arrow-rs#10983":
