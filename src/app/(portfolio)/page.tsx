@@ -8,5 +8,11 @@ export default async function Page() {
   // the home page only lists titles and dates. handing the client component the
   // whole post objects serialised every post's full text into this page's html.
   const posts = (await getPosts()).map(({ title, slug, date }) => ({ title, slug, date }));
-  return <Home posts={posts} />;
+  // react puts a <link> rendered here into <head> of the server html, on this page only
+  return (
+    <>
+      <link rel="me" href="https://portfolios.here/pawan-kalyan" />
+      <Home posts={posts} />
+    </>
+  );
 }
