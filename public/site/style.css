@@ -193,7 +193,12 @@ a.row:hover .t::after, a.row:focus-visible .t::after { opacity: 1; transform: tr
 .prose figure img:is([src*="/photo-"], [src*="/meme-"]) { width: 100%; max-width: 30rem; }
 .prose picture { display: block; }
 .prose figcaption, .prose .caption { margin-top: .7em; font: 400 12px/1.6 var(--mono); color: var(--faint); text-align: center; }
-:root[data-lights="off"] .prose figure img:not([src*="/photo-"]):not([src*="/meme-"]) { filter: invert(1) hue-rotate(180deg); }
+:root[data-lights="off"] .prose figure img:not([src*="/photo-"]):not([src*="/meme-"]):not([src*="-gallery"]):not(.for-night) { filter: invert(1) hue-rotate(180deg); }
+/* figures with screenshots inside come with a night copy; one of the pair shows */
+.prose .for-day { display: block; }
+.prose .for-night { display: none; }
+:root[data-lights="off"] .prose .for-day { display: none; }
+:root[data-lights="off"] .prose .for-night { display: block; }
 .prose code { font: .82em/1.4 var(--mono); background: var(--hl); border-radius: 4px; padding: .1em .35em; color: var(--ink); overflow-wrap: anywhere; }
 .prose .code-caption { margin: 1.6em 0 .3em; font: 400 12px/1.4 var(--mono); color: var(--faint); text-align: left; }
 .prose .hl { position: relative; margin: 0 0 1.5em; }
