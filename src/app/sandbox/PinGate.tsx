@@ -28,7 +28,10 @@ export default function PinGate({ children }: { children: ReactNode }) {
 
   // the server cannot see localStorage, so the first client render decides
   useEffect(() => {
-    if (open === null) queueMicrotask(() => setOpen(remembered()));
+    if (open === null) {
+      try { if (localStorage.getItem("pink-lights") === "off") document.documentElement.dataset.lights = "off"; } catch { /* no storage, stay pink */ }
+      queueMicrotask(() => setOpen(remembered()));
+    }
   }, [open]);
 
   useEffect(() => {
@@ -48,14 +51,15 @@ export default function PinGate({ children }: { children: ReactNode }) {
     }
   };
 
-  if (open === null) return <div className="min-h-screen bg-bg" />;
+  if (open === null) return <div className="studio-pink min-h-screen bg-bg" />;
   if (open) return <>{children}</>;
 
   return (
-    <div className="min-h-screen bg-bg text-ink flex items-center justify-center px-6">
-      <form className="w-full max-w-[18rem] text-center" onSubmit={(e) => e.preventDefault()}>
-        <h1 className="text-[22px] font-semibold tracking-tight mb-1">sandbox</h1>
-        <p className="font-mono text-[12px] text-ink-faint mb-6">enter the pin</p>
+    <div className="studio-pink min-h-screen bg-bg text-ink flex items-center justify-center px-6">
+      <form className="w-full max-w-[19rem] text-center" onSubmit={(e) => e.preventDefault()}>
+        <p className="studio-tag" aria-hidden="true">Y&#8226;ur engineer writes in the</p>
+        <h1 className="studio-title !text-[64px] mb-2">sandbox</h1>
+        <p className="font-mono font-bold uppercase tracking-[0.08em] text-[12px] text-ink-soft mb-6">enter the pin</p>
         <input
           ref={input}
           value={pin}
@@ -63,9 +67,9 @@ export default function PinGate({ children }: { children: ReactNode }) {
           inputMode="numeric"
           autoComplete="off"
           aria-label="pin"
-          className={`w-full text-center tracking-[0.8em] pl-[0.8em] font-mono text-[26px] bg-surface border rounded-lg py-3 focus:outline-none transition-colors ${wrong ? "border-red-700 animate-[shake_0.35s]" : "border-rule-strong focus:border-gold"}`}
+          className={`w-full text-center tracking-[0.8em] pl-[0.8em] font-mono font-bold text-[28px] bg-surface border-[1.5px] rounded-full py-3 focus:outline-none transition-colors ${wrong ? "border-removed animate-[shake_0.35s]" : "border-ink"}`}
         />
-        <p className={`font-mono text-[12px] mt-3 h-4 ${wrong ? "text-red-700" : "text-transparent"}`}>wrong pin</p>
+        <p className={`font-mono text-[12px] mt-3 h-4 ${wrong ? "text-removed" : "text-transparent"}`} aria-live="polite">{wrong ? "wrong pin" : ""}</p>
       </form>
       <style>{`@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}`}</style>
     </div>

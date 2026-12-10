@@ -104,6 +104,14 @@ export default function ConverterClient() {
   const [book, setBook] = useState({ title: "", subtitle: "", blurb: "", year: String(new Date().getFullYear()) });
   const [pdf, setPdf] = useState<File | null>(null);
   const [code, setCode] = useState<File | null>(null);
+  // the editor only renders in the browser, after the pin gate, so reading the page here is safe
+  const [lightsOff, setLightsOff] = useState(() => typeof document !== "undefined" && document.documentElement.dataset.lights === "off");
+  const toggleLights = () => {
+    const off = !lightsOff;
+    if (off) document.documentElement.dataset.lights = "off"; else delete document.documentElement.dataset.lights;
+    try { localStorage.setItem("pink-lights", off ? "off" : "on"); } catch { /* private mode, it just will not stick */ }
+    setLightsOff(off);
+  };
 
   const ta = useRef<HTMLTextAreaElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -640,33 +648,35 @@ export default function ConverterClient() {
 
   // --------------------------------------------------------------- render
 
-  const tool = "p-1.5 rounded text-ink-faint hover:text-gold hover:bg-surface-2 transition-colors cursor-pointer";
-  const btn = "px-3 py-1.5 rounded border border-rule-strong font-mono text-[12px] text-ink-soft hover:text-gold hover:border-gold transition-colors cursor-pointer inline-flex items-center gap-1.5";
-  const field = "w-full bg-surface border border-rule-strong rounded px-3 py-2 text-[14px] text-ink focus:outline-none focus:border-gold";
-  const label = "block font-mono text-[11px] text-ink-faint mb-1";
+  const tool = "p-2 rounded-full text-ink-soft hover:text-ink hover:bg-surface-2 transition-colors cursor-pointer";
+  const btn = "studio-btn px-3 sm:px-3.5 py-2 rounded-full border-[1.5px] border-ink font-mono font-bold uppercase tracking-[0.06em] text-[12px] text-ink hover:bg-ink hover:text-bg transition-colors cursor-pointer inline-flex items-center gap-1.5";
+  const field = "w-full bg-surface border-[1.5px] border-rule-strong rounded-lg px-3 py-2 text-[15px] text-ink focus:outline-none focus:border-ink";
+  const label = "block font-mono font-bold uppercase tracking-[0.06em] text-[12px] text-ink-soft mb-1.5";
 
   return (
-    <div className="min-h-screen bg-bg text-ink flex flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-rule-strong">
-        <div className="flex items-center gap-3 min-w-0">
-          <Link href="/" className={tool} title="home"><ChevronLeft className="w-4 h-4" /></Link>
+    <div className="studio-pink min-h-screen bg-bg text-ink flex flex-col">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b-[1.5px] border-ink">
+        <div className="flex items-center gap-2 min-w-0">
+          <Link href="/" className={tool} title="home" aria-label="home"><ChevronLeft className="w-4 h-4" /></Link>
           <div className="min-w-0">
-            <h1 className="text-[17px] font-semibold tracking-tight leading-none">sandbox</h1>
-            <p className="font-mono text-[11px] text-ink-faint mt-1">{saved || "ready"} · {words} words</p>
+            <p className="studio-tag" aria-hidden="true">Y&#8226;ur engineer writes in the</p>
+            <h1 className="studio-title">sandbox</h1>
+            <p className="font-mono text-[12px] text-ink-soft mt-1" aria-live="polite">{saved || "ready"} · {words} words</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button className={btn} onClick={listPosts}><Pencil className="w-3.5 h-3.5" /> edit a post</button>
-          <button className={btn} onClick={() => fileInput.current?.click()}><Upload className="w-3.5 h-3.5" /> import</button>
-          <button className={btn} onClick={tidy}><Sparkles className="w-3.5 h-3.5" /> tidy</button>
-          <button className={btn} onClick={copyMarkdown}>{copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />} copy md</button>
-          <button className={btn} onClick={download}><Download className="w-3.5 h-3.5" /> .md</button>
-          <button className={`${btn} !bg-ink !text-bg hover:!bg-gold hover:!text-bg`} onClick={() => setPanel(true)}>publish</button>
-          <div className="flex border border-rule-strong rounded overflow-hidden font-mono text-[11px]">
+          <button className={btn} onClick={listPosts} aria-label="edit a post" title="edit a post"><Pencil className="w-3.5 h-3.5" /><span className="hidden sm:inline">edit a post</span></button>
+          <button className={btn} onClick={() => fileInput.current?.click()} aria-label="import a file" title="import a file"><Upload className="w-3.5 h-3.5" /><span className="hidden sm:inline">import</span></button>
+          <button className={btn} onClick={tidy} aria-label="tidy the draft" title="tidy the draft"><Sparkles className="w-3.5 h-3.5" /><span className="hidden sm:inline">tidy</span></button>
+          <button className={btn} onClick={copyMarkdown} aria-label={copied ? "copied" : "copy the markdown"} title="copy the markdown">{copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}<span className="hidden sm:inline">{copied ? "copied" : "copy md"}</span></button>
+          <button className={btn} onClick={download} aria-label="download the .md file" title="download the .md file"><Download className="w-3.5 h-3.5" /><span className="hidden sm:inline">.md</span></button>
+          <button className={`${btn} !bg-ink !text-bg hover:!bg-gold hover:!border-gold`} onClick={() => setPanel(true)}>publish</button>
+          <div className="flex border-[1.5px] border-ink rounded-full overflow-hidden font-mono font-bold uppercase tracking-[0.06em] text-[12px]" role="group" aria-label="layout">
             {(["edit", "split", "preview"] as Layout[]).map((m) => (
-              <button key={m} onClick={() => setLayout(m)} className={`px-3 md:px-2.5 py-1.5 cursor-pointer ${m === "split" ? "hidden md:block" : ""} ${layout === m ? "bg-surface-2 text-ink" : "text-ink-faint hover:text-gold"}`}>{m}</button>
+              <button key={m} onClick={() => setLayout(m)} aria-pressed={layout === m} className={`px-3 py-2 cursor-pointer ${m === "split" ? "hidden md:block" : ""} ${layout === m ? "bg-ink text-bg" : "text-ink hover:bg-surface-2"}`}>{m}</button>
             ))}
           </div>
+          <button type="button" className="studio-lights" onClick={toggleLights} aria-pressed={lightsOff} aria-label={lightsOff ? "turn the lights on" : "turn the lights off"} title={lightsOff ? "lights on" : "lights off"} />
         </div>
       </header>
 
@@ -676,7 +686,7 @@ export default function ConverterClient() {
       <main className={`flex-1 grid gap-0 ${layout === "split" ? "md:grid-cols-2" : "grid-cols-1"} min-h-0`}>
         {layout !== "preview" && (
           <section className="flex flex-col border-r border-rule min-w-0" onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={onDrop}>
-            <div className="flex flex-wrap items-center gap-0.5 px-3 py-1.5 border-b border-rule">
+            <div className="flex flex-wrap items-center gap-0.5 px-3 py-1.5 border-b border-rule-strong">
               <button className={tool} title="bold" onClick={() => wrap("**")}><Bold className="w-4 h-4" /></button>
               <button className={tool} title="italic" onClick={() => wrap("*")}><Italic className="w-4 h-4" /></button>
               <button className={tool} title="heading" onClick={() => wrap("\n## ", "")}><Heading2 className="w-4 h-4" /></button>
@@ -685,8 +695,8 @@ export default function ConverterClient() {
               <button className={tool} title="code. select text first and the language is detected" onClick={fenceSelection}><Code className="w-4 h-4" /></button>
               <button className={tool} title="add images" onClick={() => imageInput.current?.click()}><ImageIcon className="w-4 h-4" /></button>
               <div className="ml-auto flex items-center gap-1">
-                <button className="font-mono text-[11px] text-ink-faint hover:text-gold px-2 cursor-pointer" onClick={listPosts}>edit a post</button>
-                {md && <button className={`${tool} hover:!text-red-700`} title="clear draft" onClick={clearAll}><Trash2 className="w-4 h-4" /></button>}
+                <button className="font-mono text-[12px] text-ink-soft hover:text-ink underline-offset-4 hover:underline px-2 py-1.5 cursor-pointer" onClick={listPosts}>edit a post</button>
+                {md && <button className={`${tool} hover:!text-removed`} title="clear draft" aria-label="clear draft" onClick={clearAll}><Trash2 className="w-4 h-4" /></button>}
               </div>
             </div>
 
@@ -724,10 +734,11 @@ export default function ConverterClient() {
                 onPaste={onPaste}
                 spellCheck
                 placeholder={"paste anything. markdown, plain text, a web page, a chat answer, code, a screenshot.\ncode is found and fenced with its language. images are kept.\n\nor drop files here, a .md and its images together work.\n\na whole html page, even a huge one, becomes a finished post: paste its source or drop the .html file.\nthe title, intro, code, tables and every diagram are filled in for you.\n\na .pdf becomes a book, and a .tgz is the source it was built from. drop them and the publish panel opens."}
-                className="flex-1 w-full resize-none bg-transparent p-4 sm:p-5 font-mono text-[13.5px] leading-[1.7] text-ink placeholder:text-ink-faint focus:outline-none"
+                aria-label="the draft, in markdown"
+                className="studio-editor flex-1 w-full resize-none bg-surface p-4 sm:p-6 font-mono text-[14px] leading-[1.75] text-ink placeholder:text-ink-faint focus:outline-none"
               />
               {dragging && (
-                <div className="absolute inset-0 bg-bg/85 border-2 border-dashed border-gold flex items-center justify-center font-mono text-[13px] text-gold pointer-events-none">
+                <div className="absolute inset-2 rounded-xl bg-bg/90 border-2 border-dashed border-ink flex items-center justify-center font-mono font-bold uppercase tracking-[0.06em] text-[13px] text-ink pointer-events-none">
                   drop a file, a pdf, a .tgz or images
                 </div>
               )}
@@ -736,8 +747,8 @@ export default function ConverterClient() {
             {(report.length > 0 || Object.keys(images).length > 0) && (
               <div className="border-t border-rule px-3 py-2 space-y-2">
                 {report.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 items-center font-mono text-[11.5px] text-ink-soft">
-                    {report.map((r) => <span key={r} className="px-2 py-0.5 rounded bg-surface-2">{r}</span>)}
+                  <div className="flex flex-wrap gap-1.5 items-center font-mono text-[12px] text-ink-soft">
+                    {report.map((r) => <span key={r} className="px-2.5 py-0.5 rounded-full border border-rule-strong">{r}</span>)}
                     <button onClick={() => setReport([])} className="text-ink-faint hover:text-gold cursor-pointer"><X className="w-3.5 h-3.5" /></button>
                   </div>
                 )}
@@ -747,8 +758,8 @@ export default function ConverterClient() {
                       <div key={img.name} className="relative shrink-0 w-20 group">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={img.url} alt="" title={`click to insert ${img.name}`} onClick={() => insertBlock(imageMarkdown(img.name))} className="w-20 h-14 object-cover rounded border border-rule-strong cursor-pointer bg-white" />
-                        <button onClick={() => dropImage(img.name)} className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-ink text-bg hidden group-hover:flex items-center justify-center cursor-pointer" title="remove"><X className="w-3 h-3" /></button>
-                        <p className="font-mono text-[9.5px] text-ink-faint truncate mt-0.5">{img.name}</p>
+                        <button onClick={() => dropImage(img.name)} className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-ink text-bg flex md:hidden md:group-hover:flex md:group-focus-within:flex items-center justify-center cursor-pointer" title="remove" aria-label={`remove ${img.name}`}><X className="w-3.5 h-3.5" /></button>
+                        <p className="font-mono text-[12px] text-ink-soft truncate mt-0.5">{img.name}</p>
                       </div>
                     ))}
                   </div>
@@ -759,27 +770,27 @@ export default function ConverterClient() {
         )}
 
         {layout !== "edit" && (
-          <section className="overflow-y-auto px-5 sm:px-8 py-6 bg-bg min-w-0 md:max-h-[calc(100vh-61px)]">
+          <section className="studio-desk overflow-y-auto px-3 sm:px-8 py-6 bg-bg min-w-0 md:max-h-[calc(100vh-86px)]">
             {md.trim() ? (
               <Preview markdown={body} title={title} byline={byline} images={previewImages} onLang={onLang} />
             ) : (
-              <p className="font-mono text-[12.5px] text-ink-faint">the preview looks like the published blog. start writing or paste something.</p>
+              <div className="studio-empty"><p className="studio-tag">Y&#8226;ur page is</p><p className="studio-title">empty</p><p className="font-mono text-[12px] text-ink-soft mt-3">the preview looks like the published blog. start writing or paste something.</p></div>
             )}
           </section>
         )}
       </main>
 
       {panel && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-ink/30" onClick={() => setPanel(false)}>
-          <aside className="w-full max-w-[28rem] h-full overflow-y-auto bg-bg border-l border-rule-strong p-5 space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <h2 className="text-[16px] font-semibold">publish to {SITE.url.replace("https://", "")}</h2>
-              <button onClick={() => setPanel(false)} className={tool}><X className="w-4 h-4" /></button>
+        <div className="fixed inset-0 z-50 flex justify-end bg-ink/40" onClick={() => setPanel(false)} onKeyDown={(e) => { if (e.key === "Escape") setPanel(false); }}>
+          <aside role="dialog" aria-modal="true" aria-label="publish" className="w-full max-w-[28rem] h-full overflow-y-auto bg-bg border-l-[1.5px] border-ink p-5 sm:p-6 space-y-4" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between">
+              <div><p className="studio-tag">Y&#8226;ur engineer publishes to</p><h2 className="studio-title !text-[30px]">{SITE.url.replace("https://", "")}</h2></div>
+              <button onClick={() => setPanel(false)} className={tool} aria-label="close" autoFocus><X className="w-4 h-4" /></button>
             </div>
 
-            <div className="flex border border-rule-strong rounded overflow-hidden font-mono text-[12px]">
+            <div className="flex border-[1.5px] border-ink rounded-full overflow-hidden font-mono font-bold uppercase tracking-[0.06em] text-[12px]" role="group" aria-label="what to publish">
               {(["post", "book"] as const).map((k) => (
-                <button key={k} onClick={() => { setKind(k); setLog([]); setLiveUrls([]); }} className={`flex-1 py-1.5 cursor-pointer ${kind === k ? "bg-ink text-bg" : "text-ink-faint hover:text-gold"}`}>{k === "post" ? "a post" : "a book"}</button>
+                <button key={k} aria-pressed={kind === k} onClick={() => { setKind(k); setLog([]); setLiveUrls([]); }} className={`flex-1 py-2 cursor-pointer ${kind === k ? "bg-ink text-bg" : "text-ink hover:bg-surface-2"}`}>{k === "post" ? "a post" : "a book"}</button>
               ))}
             </div>
 
@@ -791,7 +802,7 @@ export default function ConverterClient() {
               <div><label className={label}>date</label><input className={field} type="date" value={f.date} onChange={(e) => set({ date: e.target.value })} /></div>
             </div>
             {f.origin && slug !== f.origin && (
-              <p className="font-mono text-[11px] text-red-700 leading-relaxed">
+              <p className="font-mono text-[12px] text-removed leading-relaxed">
                 a new slug moves the post to /posts/{slug}/ and the old link, /posts/{f.origin}/, stops working.
               </p>
             )}
@@ -812,7 +823,7 @@ export default function ConverterClient() {
               <label className={label}>the pdf</label>
               <label className={`${field} flex items-center justify-between cursor-pointer`}>
                 <span className="truncate">{pdf ? pdf.name : "choose a pdf"}</span>
-                <span className="font-mono text-[11px] text-ink-faint">{pdf ? `${(pdf.size / 1_000_000).toFixed(1)} mb` : "browse"}</span>
+                <span className="font-mono text-[12px] text-ink-soft">{pdf ? `${(pdf.size / 1_000_000).toFixed(1)} mb` : "browse"}</span>
                 <input type="file" accept="application/pdf,.pdf" className="hidden" onChange={async (e) => {
                   const file = e.target.files?.[0] ?? null;
                   setPdf(file);
@@ -822,16 +833,16 @@ export default function ConverterClient() {
                   }
                 }} />
               </label>
-              <p className="font-mono text-[11px] text-ink-faint mt-1.5">the cover and page count come from the pdf itself.</p>
+              <p className="font-mono text-[12px] text-ink-soft mt-1.5">the cover and page count come from the pdf itself.</p>
             </div>
             <div>
               <label className={label}>the source, optional</label>
               <label className={`${field} flex items-center justify-between cursor-pointer`}>
                 <span className="truncate">{code ? code.name : "choose a .tgz"}</span>
-                <span className="font-mono text-[11px] text-ink-faint">{code ? mb(code.size) : "browse"}</span>
+                <span className="font-mono text-[12px] text-ink-soft">{code ? mb(code.size) : "browse"}</span>
                 <input type="file" accept=".tgz,.tar.gz,application/gzip,application/x-gzip" className="hidden" onChange={(e) => setCode(e.target.files?.[0] ?? null)} />
               </label>
-              <p className="font-mono text-[11px] text-ink-faint mt-1.5">
+              <p className="font-mono text-[12px] text-ink-soft mt-1.5">
                 {code
                   ? <>a second download on the book&apos;s page. <button className="text-gold underline cursor-pointer" onClick={() => setCode(null)}>take it off</button></>
                   : "the code the book was built from, offered as a second download."}
@@ -847,19 +858,19 @@ export default function ConverterClient() {
             <div>
               <label className={label}>github token</label>
               <input className={field} type="password" autoComplete="off" placeholder="github_pat_..." value={token} onChange={(e) => setToken(e.target.value)} />
-              <p className="font-mono text-[11px] text-ink-faint mt-1.5 leading-relaxed">
+              <p className="font-mono text-[12px] text-ink-soft mt-1.5 leading-relaxed">
                 stays in this browser only. make a fine-grained token for {SITE.owner}/{SITE.repo} with Contents read and write, and Actions read.{" "}
                 <a className="text-gold underline" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">create one</a>
                 {token && <> · <button className="text-gold underline cursor-pointer" onClick={() => { setToken(""); localStorage.removeItem(TOKEN_KEY); }}>forget it</button></>}
               </p>
             </div>
 
-            <button disabled={busy} onClick={kind === "post" ? publish : publishBook} className="w-full py-2.5 rounded bg-ink text-bg font-mono text-[13px] hover:bg-gold transition-colors disabled:opacity-50 cursor-pointer">
+            <button disabled={busy} onClick={kind === "post" ? publish : publishBook} className="w-full py-3 rounded-full bg-ink text-bg font-mono font-bold uppercase tracking-[0.06em] text-[13px] hover:bg-gold transition-colors disabled:opacity-50 cursor-pointer">
               {busy ? "publishing..." : kind === "post" ? (f.origin ? "update the post" : "publish the post") : "publish the book"}
             </button>
 
             {log.length > 0 && (
-              <ul className="font-mono text-[12px] text-ink-soft space-y-1">
+              <ul className="font-mono text-[12px] text-ink-soft space-y-1" aria-live="polite">
                 {log.map((l, i) => <li key={i}>{l}</li>)}
               </ul>
             )}

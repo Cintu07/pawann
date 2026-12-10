@@ -1,109 +1,158 @@
-@font-face {
-  font-family: "ET Book";
-  src: url("/fonts/et-book/et-book-roman.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "ET Book";
-  src: url("/fonts/et-book/et-book-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "ET Book";
-  src: url("/fonts/et-book/et-book-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "ET Book Lining";
-  src: url("/fonts/et-book/et-book-roman-lining.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Virgil";
-  src: url("/fonts/blog/virgil.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cascadia Code";
-  src: url("/fonts/blog/cascadia-code.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* the blog's faces, so the preview is set the way the published post is (cintu07.github.io/assets/site.css).
+   computer modern unicode is under the sil open font license, see public/fonts/blog/LICENSE-cmu-*.txt */
+@font-face { font-family: "CMU Serif"; src: url("/fonts/blog/cmunrm.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("/fonts/blog/cmunti.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "CMU Serif"; src: url("/fonts/blog/cmunbx.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Typewriter"; src: url("/fonts/blog/cmuntt.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Typewriter"; src: url("/fonts/blog/cmuntb.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "CMU Typewriter"; src: url("/fonts/blog/cmunit.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cascadia Code"; src: url("/fonts/blog/cascadia-code.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
-/* the preview is meant to look like the published blog: white page, virgil headings, code in a fixed width face */
+/* the sandbox chrome is pink, like the new site: black ink on pink paper, noto serif and space mono.
+   the colour tokens tailwind uses are css variables, so the palette is swapped on this one wrapper */
+@font-face { font-family: "Noto Serif"; src: url("/fonts/pink/noto-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Serif"; src: url("/fonts/pink/noto-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Noto Serif"; src: url("/fonts/pink/noto-serif-latin-700-normal.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("/fonts/pink/space-mono-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("/fonts/pink/space-mono-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+.studio-pink {
+  color-scheme: light;
+  --bg: #d89dbb;
+  --surface: #e9c6d6;
+  --surface-2: #cc8aab;
+  --ink: #141114;
+  --ink-soft: #2f252b;
+  --ink-faint: #45343e;
+  --gold: #6a1740;
+  --gold-bright: #6a1740;
+  --rule: rgba(20, 17, 20, 0.22);
+  --rule-strong: rgba(20, 17, 20, 0.45);
+  --removed: #7c0a1e;
+  /* tailwind's tokens are resolved on :root, so they are pointed at the pink values again here */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-removed: var(--removed);
+  --font-mono: "Space Mono", ui-monospace, Consolas, monospace;
+  font-family: "Noto Serif", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 400ms, color 400ms;
+}
+:root[data-lights="off"] .studio-pink {
+  color-scheme: dark;
+  --bg: #161114;
+  --surface: #1f181c;
+  --surface-2: #2c2128;
+  --ink: #f0c3d7;
+  --ink-soft: #dcb1c4;
+  --ink-faint: #b88ea2;
+  --gold: #ff9cc8;
+  --gold-bright: #ff9cc8;
+  --rule: rgba(240, 195, 215, 0.16);
+  --rule-strong: rgba(240, 195, 215, 0.34);
+  --removed: #ff8f9e;
+}
+.studio-pink ::selection { background: var(--ink); color: var(--bg); }
+.studio-pink :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* fields show focus with their own border and the caret */
+.studio-pink :is(input, textarea, select):focus-visible { outline: none; }
+.studio-tag { font: 700 12px/1.2 "Space Mono", ui-monospace, monospace; letter-spacing: 0.02em; color: var(--ink); }
+.studio-title { font: 700 26px/1 "Noto Serif", Georgia, serif; letter-spacing: -0.03em; color: var(--ink); margin-top: 2px; }
+.studio-editor { caret-color: var(--gold); }
+.studio-editor::placeholder { color: var(--ink-faint); opacity: 1; }
+.studio-desk .studio-prose { box-shadow: 0 18px 40px -26px rgba(20, 17, 20, 0.55); border-radius: 4px; }
+.studio-empty { min-height: 40vh; display: grid; place-content: center; text-align: center; }
+.studio-empty .studio-title { font-size: 52px; }
+.studio-lights { flex: none; width: 26px; height: 26px; margin-left: 4px; padding: 0; position: relative; cursor: pointer; border: 1.5px solid var(--ink); border-radius: 50%;
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); transition: transform 600ms cubic-bezier(.22, .7, .2, 1); }
+.studio-lights::before { content: ""; position: absolute; inset: -9px; }
+.studio-lights:hover { transform: rotate(-35deg); }
+:root[data-lights="off"] .studio-lights { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .studio-pink, .studio-lights { transition: none; } }
+
+/* the preview is the published post: the blog's typed sheet, typewriter headings, serif text set justified
+   with hyphens, cascadia code. every rule here mirrors one in the blog's site.css; change them together */
 .studio-prose {
-  --p-ink: #1e1e1e;
-  --p-soft: #495057;
-  --p-faint: #6c737a;
-  --p-accent: #1971c2;
-  --p-rule: #e9ecef;
-  --p-rule-strong: #ced4da;
-  --p-paper: #f6f7f8;
-  --p-chip: #f1f3f5;
+  --p-ink: #23211d;
+  --p-soft: #4b4740;
+  --p-faint: #7c766a;
+  --p-accent: #a3392a;
+  --p-rule: #dcd4c3;
+  --p-rule-strong: #b9b09d;
+  --p-paper: #ede7d8;
+  --p-green: #4d7638;
+  --p-orange: #a8571e;
+  --p-purple: #2f6f69;
+  --p-type: "CMU Typewriter", "Courier Prime", "Courier New", monospace;
+  --p-serif: "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
   --p-mono: "Cascadia Code", ui-monospace, Consolas, monospace;
-  background: #fff;
+  background: #f6f2e7;
   color: var(--p-ink);
-  padding: 1.4rem clamp(1rem, 3vw, 2rem) 2rem;
-  border-radius: 6px;
-  font-family: "ET Book", Georgia, serif;
-  font-size: 1.22rem;
-  line-height: 1.55;
+  padding: clamp(1.4rem, 4vw, 3rem) clamp(1.1rem, 5vw, 3.6rem) 2.4rem;
+  border-radius: clamp(14px, 2.4vw, 28px) 3px 3px 3px;
+  font: 400 clamp(0.95rem, 0.9rem + 0.25vw, 1.06rem)/1.75 var(--p-serif);
+  text-transform: none;
+  font-kerning: normal;
   overflow-wrap: break-word;
   min-width: 0;
+  max-width: 60rem;
+  margin-inline: auto;
 }
-.studio-prose h1 { margin: 0 0 0.4rem; font-family: "Virgil", "ET Book", cursive; font-size: 2.1rem; line-height: 1.2; font-weight: 400; }
-.studio-prose h2 { margin: 2.2rem 0 0.6rem; font-family: "Virgil", "ET Book", cursive; font-size: 1.5rem; line-height: 1.2; font-weight: 400; color: var(--p-accent); }
-.studio-prose h3 { margin: 1.8rem 0 0.5rem; font-family: "Virgil", "ET Book", cursive; font-size: 1.25rem; line-height: 1.2; font-weight: 400; }
-.studio-prose p { margin: 0 0 1.05em; }
-.studio-prose strong { font-weight: 700; }
-.studio-prose a { color: var(--p-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.studio-prose .byline { margin: 0 0 1.4rem; font-size: 1rem; color: var(--p-faint); }
-.studio-prose ul, .studio-prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
+.studio-prose ::selection { background: rgba(163, 57, 42, 0.16); color: var(--p-ink); }
+.studio-prose h1 { margin: 0.4rem 0 0.5rem; font: 700 clamp(1.4rem, 1.1rem + 1.3vw, 1.95rem)/1.25 var(--p-type); letter-spacing: 0.005em; text-wrap: balance; color: var(--p-ink); text-transform: lowercase; }
+.studio-prose .byline { margin: 0 0 2rem; color: var(--p-faint); font: 400 1em/1.75 var(--p-type); text-transform: lowercase; }
+.studio-prose p, .studio-prose li { font-size: 1.12em; line-height: 1.72; text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 3; text-wrap: pretty; }
+.studio-prose li p, .studio-prose blockquote p { font-size: 1em; }
+.studio-prose p { margin: 0 0 1em; }
+.studio-prose strong { font-weight: 700; color: var(--p-ink); }
+.studio-prose a { color: var(--p-accent); text-decoration: underline; text-decoration-color: rgba(163, 57, 42, 0.4); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.studio-prose h2, .studio-prose h3 { font-family: var(--p-type); font-weight: 700; color: var(--p-ink); line-height: 1.3; text-transform: lowercase; }
+.studio-prose h2 { margin: 2.6rem 0 0.8rem; font-size: 1.12em; padding-bottom: 0.3rem; border-bottom: 1px dashed var(--p-faint); }
+.studio-prose h3 { margin: 2rem 0 0.5rem; font-size: 1em; }
+.studio-prose ul, .studio-prose ol { margin: 0 0 1.2em; padding-left: 1.4em; }
 .studio-prose ul { list-style: disc; }
 .studio-prose ol { list-style: decimal; }
-.studio-prose li { margin: 0.25em 0; }
+.studio-prose li { margin: 0.3em 0; padding-left: 0.2em; }
 .studio-prose li::marker { color: var(--p-faint); }
-.studio-prose blockquote { margin: 1.4em 0; padding: 0.05em 0 0.05em 1.1em; border-left: 3px solid var(--p-accent); color: var(--p-soft); }
+.studio-prose blockquote { margin: 1.6em 0; padding: 0.1em 0 0.1em 1.2em; border-left: 3px solid var(--p-accent); color: var(--p-soft); font-size: 1.12em; }
 .studio-prose blockquote p { margin: 0 0 0.5em; }
-.studio-prose hr { border: 0; border-top: 1px solid var(--p-rule-strong); margin: 2.2em 0; }
-.studio-prose img { display: block; max-width: 100%; height: auto; margin: 1.8rem 0; background: none; border: 0; }
-.studio-prose code { font: 0.74em/1.4 var(--p-mono); font-variant-ligatures: none; background: var(--p-chip); border-radius: 4px; padding: 0.12em 0.36em; overflow-wrap: anywhere; }
-.studio-prose .code-caption { margin: 1.5rem 0 0.25rem; font: 0.62em/1.4 var(--p-mono); color: var(--p-faint); }
-.studio-table { margin: 1.6em 0; overflow-x: auto; }
-.studio-prose table { width: 100%; border-collapse: collapse; font-family: "ET Book Lining", "ET Book", serif; font-size: 0.92em; line-height: 1.45; font-variant-numeric: lining-nums tabular-nums; }
-.studio-prose th { text-align: left; font-family: "Virgil", "ET Book", cursive; font-weight: 400; padding: 0.5rem 1rem 0.55rem 0.7rem; border-bottom: 1.5px solid var(--p-ink); vertical-align: bottom; }
-.studio-prose td { padding: 0.55rem 1rem 0.55rem 0.7rem; border-bottom: 1px solid var(--p-rule); vertical-align: top; }
+.studio-prose hr { border: 0; border-top: 1px dashed var(--p-faint); margin: 2.6em auto; width: 40%; }
+.studio-prose img { display: block; max-width: 100%; height: auto; margin: 2.2rem auto; border-radius: 2px; background: none; }
+.studio-prose code { font: 0.74em/1.4 var(--p-mono); font-variant-ligatures: none; background: var(--p-paper); border-radius: 3px; padding: 0.12em 0.36em; overflow-wrap: anywhere; color: var(--p-ink); }
+.studio-prose .code-caption { margin: 1.5rem 0 0.25rem; font: 0.7em/1.4 var(--p-mono); color: var(--p-faint); text-align: left; }
+.studio-table { margin: 1.8em 0; overflow-x: auto; }
+.studio-prose table { width: 100%; border-collapse: collapse; font-size: 0.96em; line-height: 1.45; font-variant-numeric: lining-nums tabular-nums; }
+.studio-prose th { text-align: left; font: 700 0.92em/1.4 var(--p-type); padding: 0.5rem 1rem 0.55rem 0.7rem; border-bottom: 1.5px solid var(--p-ink); vertical-align: bottom; text-transform: lowercase; }
+.studio-prose td { padding: 0.5rem 1rem 0.5rem 0.7rem; border-bottom: 1px solid var(--p-rule); vertical-align: top; }
 .studio-prose td:first-child, .studio-prose th:first-child { white-space: nowrap; }
 
-.studio-code { margin: 0 0 1.5em; border-radius: 0 4px 4px 0; background: var(--p-paper); border-left: 3px solid #a5d8ff; overflow: hidden; }
-.studio-code.captioned { border-left-color: #ffc078; }
-.studio-code-bar { display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.8rem; border-bottom: 1px solid var(--p-rule); font: 0.85rem/1.2 "ET Book Lining", "ET Book", serif; color: var(--p-faint); }
+/* code blocks. the bar on top (language, copy) is the sandbox's own; the block under it is the blog's */
+.studio-code { margin: 0 0 1.5em; border-radius: 0 3px 3px 0; background: var(--p-paper); border-left: 3px solid var(--p-rule-strong); overflow: hidden; }
+.studio-code.captioned { border-left-color: var(--p-accent); }
+.studio-code-bar { display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.8rem; border-bottom: 1px dashed var(--p-rule-strong); font: 0.8rem/1.2 var(--p-type); color: var(--p-faint); text-transform: lowercase; }
 .studio-code-bar select { background: transparent; border: 0; color: var(--p-soft); font: inherit; cursor: pointer; padding: 0.1rem 0.2rem; }
 .studio-code-bar button { background: transparent; border: 0; color: var(--p-faint); font: inherit; cursor: pointer; display: inline-flex; gap: 0.3rem; align-items: center; }
 .studio-code-bar button:hover { color: var(--p-accent); }
-.studio-code pre { margin: 0; padding: 0.9rem 1.1rem; overflow-x: auto; font: 0.68em/1.55 var(--p-mono); font-variant-ligatures: none; white-space: pre; tab-size: 4; }
+.studio-code pre { margin: 0; padding: 0.9rem 1.1rem; overflow-x: auto; font: 0.78em/1.55 var(--p-mono); font-variant-ligatures: none; white-space: pre; tab-size: 4; color: var(--p-ink); text-transform: none; }
 .studio-code pre code { background: none; padding: 0; font: inherit; border-radius: 0; overflow-wrap: normal; }
 
-.studio-prose .hljs-comment, .studio-prose .hljs-quote { color: var(--p-faint); }
-.studio-prose .hljs-keyword, .studio-prose .hljs-selector-tag, .studio-prose .hljs-literal, .studio-prose .hljs-doctag, .studio-prose .hljs-section { color: #1971c2; }
-.studio-prose .hljs-type, .studio-prose .hljs-built_in, .studio-prose .hljs-title.class_ { color: #1971c2; }
-.studio-prose .hljs-string, .studio-prose .hljs-regexp, .studio-prose .hljs-addition { color: #2f9e44; }
-.studio-prose .hljs-number, .studio-prose .hljs-symbol, .studio-prose .hljs-bullet { color: #e8590c; }
-.studio-prose .hljs-title, .studio-prose .hljs-title.function_, .studio-prose .hljs-meta, .studio-prose .hljs-meta .hljs-keyword, .studio-prose .hljs-deletion { color: #7048e8; }
-.studio-prose .hljs-attr, .studio-prose .hljs-attribute, .studio-prose .hljs-variable, .studio-prose .hljs-template-variable, .studio-prose .hljs-property { color: var(--p-soft); }
+/* highlight.js classes, given the blog's pygments colours */
+.studio-prose .hljs-comment, .studio-prose .hljs-quote { color: var(--p-faint); font-style: italic; }
+.studio-prose .hljs-keyword, .studio-prose .hljs-selector-tag, .studio-prose .hljs-literal, .studio-prose .hljs-doctag, .studio-prose .hljs-section, .studio-prose .hljs-built_in { color: var(--p-accent); }
+.studio-prose .hljs-type, .studio-prose .hljs-title, .studio-prose .hljs-title.class_, .studio-prose .hljs-title.function_, .studio-prose .hljs-meta, .studio-prose .hljs-meta .hljs-keyword { color: var(--p-purple); }
+.studio-prose .hljs-string, .studio-prose .hljs-regexp, .studio-prose .hljs-addition { color: var(--p-green); }
+.studio-prose .hljs-number, .studio-prose .hljs-symbol, .studio-prose .hljs-bullet { color: var(--p-orange); }
+.studio-prose .hljs-deletion { color: var(--p-accent); }
+.studio-prose .hljs-attr, .studio-prose .hljs-attribute, .studio-prose .hljs-variable, .studio-prose .hljs-template-variable, .studio-prose .hljs-property, .studio-prose .hljs-operator { color: var(--p-soft); }
 
 @media (max-width: 600px) {
-  .studio-prose { font-size: 1.12rem; }
-  .studio-prose h1 { font-size: 1.75rem; }
+  .studio-prose { border-radius: 14px 3px 3px 3px; }
 }
