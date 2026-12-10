@@ -4,7 +4,7 @@ const BLOG = "https://cintu07.github.io";
 
 // the site's pages are static html built by portfolio-mocks/tools/pink.py into public/site. these rewrites
 // serve them at clean urls, ahead of the old app routes. /sandbox, /lab and /api stay next.js.
-const PAGES = ["now", "made", "words", "open-source"];
+const PAGES = ["now", "made", "open-source"];   // /words and /words/<slug> are routes, filled from the blog
 
 const nextConfig: NextConfig = {
   async rewrites() {

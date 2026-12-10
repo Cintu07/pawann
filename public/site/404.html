@@ -5,7 +5,8 @@
 <link rel="canonical" href="https://pawann.dev/404">
 <meta property="og:type" content="website"><meta property="og:site_name" content="pavan kalyan">
 <meta property="og:title" content="not found · pavan kalyan"><meta property="og:description" content="this page does not exist."><meta property="og:url" content="https://pawann.dev/404">
-<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@pawankalyandev">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@pawankalyandev">
+<meta property="og:image" content="https://pawann.dev/og-pink.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://pawann.dev/og-pink.png"><meta property="og:image:alt" content="y&#8226;ur engineer is pavan, with a hand-drawn wizard, on pink">
 <meta name="theme-color" content="#d89dbb"><meta name="color-scheme" content="light dark">
 <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/noto-serif-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +38,7 @@
 <button class="music" type="button" aria-label="play the music" aria-pressed="false"><svg class="rec" viewBox="0 0 64 64" aria-hidden="true"><g class="disc"><circle class="vinyl" cx="30" cy="34" r="26"/><circle class="groove" cx="30" cy="34" r="21.5"/><circle class="groove" cx="30" cy="34" r="17"/><circle class="groove" cx="30" cy="34" r="12.5"/><path class="shine" d="M10.5 27 A21 21 0 0 1 21 15.5"/><path class="shine" d="M49.5 41 A21 21 0 0 1 39 52.5"/><circle class="label" cx="30" cy="34" r="7.5"/><circle class="hole" cx="30" cy="34" r="1.6"/></g><g class="arm"><circle class="pivot" cx="56" cy="8" r="3.4"/><path class="rod" d="M56 8 L51 29 L42 37"/><rect class="head" x="37.5" y="34.5" width="7" height="4.6" rx="1.2" transform="rotate(40 41 36.8)"/></g></svg><span class="note n1" aria-hidden="true">&#9834;</span><span class="note n2" aria-hidden="true">&#9835;</span><span class="note n3" aria-hidden="true">&#9834;</span></button>
 <script>(() => {
   const ROOT = "/";
-  const ONLY = ["/", "/now", "/made", "/words", "/open-source"];   /* when set, only these paths are swapped in place; others load normally */
+  const ONLY = ["/", "/now", "/made", "/words", "/open-source", "/words/*"];   /* when set, only these paths are swapped in place; others load normally */
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const hooks = [];
   const on = fn => hooks.push(fn);
@@ -129,7 +130,8 @@
     if (!a || !a.href || a.hasAttribute("download") || (a.target && a.target !== "_self")) return null;
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin || !u.pathname.startsWith(ROOT)) return null;
-    if (ONLY && !ONLY.includes(u.pathname.replace(/(.)\/$/, "$1"))) return null;
+    const bare = u.pathname.replace(/(.)\/$/, "$1");
+    if (ONLY && !ONLY.some(o => o.endsWith("*") ? bare.startsWith(o.slice(0, -1)) : bare === o)) return null;
     if (/\.[a-z0-9]+$/i.test(u.pathname) && !/\.html$/i.test(u.pathname)) return null;
     return u;
   };
@@ -208,6 +210,29 @@
   if (!slow) idle(() => document.querySelectorAll("[data-nav] a").forEach(a => { const u = ours(a); if (u && u.pathname !== location.pathname) load(u.pathname).catch(() => {}); }));
 
   
+  /* a post read here: the first time, ask whether to read it here or on the blog */
+  on(() => {
+    const box = document.querySelector(".heads-up");
+    if (!box || box.dataset.bound) return;
+    box.dataset.bound = "1";
+    if (store("localStorage", "pink-read-here") !== "1") box.hidden = false;
+    const here = box.querySelector("[data-here]");
+    if (here) here.addEventListener("click", () => { store("localStorage", "pink-read-here", "1"); box.hidden = true; });
+  });
+  /* copy buttons on code blocks */
+  on(() => document.querySelectorAll(".prose .hl").forEach(block => {
+    const b = block.querySelector(".copy");
+    if (!b || b.dataset.bound) return;
+    b.dataset.bound = "1";
+    b.hidden = false;
+    b.addEventListener("click", async () => {
+      const pre = block.querySelector("pre");
+      try { await navigator.clipboard.writeText(pre ? pre.innerText : ""); b.textContent = "copied"; } catch (e) { b.textContent = "select it"; }
+      b.classList.add("done");
+      setTimeout(() => { b.textContent = "copy"; b.classList.remove("done"); }, 1500);
+    });
+  }));
+
   run();
 })();</script>
 </body></html>

@@ -153,6 +153,77 @@ a.row:hover .t::after, a.row:focus-visible .t::after { opacity: 1; transform: tr
 .links a:hover { text-decoration-thickness: 3px; }
 .hi-where { margin-top: 20px; text-align: center; }
 
+/* reading text runs edge to edge, the way the blog sets it. justified type needs hyphens, or the spaces
+   open into rivers; only long words break, and never twice running */
+.intro p, .row .l, .role li, .note, .hi-where, .prose p, .prose li, .heads-up p {
+  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto;
+  hyphenate-limit-chars: 8 4 3; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 3; hyphenate-limit-lines: 1; }
+.hi-where { text-align: center; }
+
+/* ---------------------------------------------------------------- a post, read here */
+.post { max-width: 720px; margin: 0 auto; padding-top: clamp(30px, 6vw, 70px); }
+.post-back { margin-bottom: 26px; }
+.post-back a { text-decoration: none; } .post-back a:hover { text-decoration: underline; }
+.post h1 { font: 700 clamp(34px, 3.2vw + 20px, 54px)/1.08 var(--serif); letter-spacing: -.025em; color: var(--ink); text-wrap: balance; }
+.byline { margin: 16px 0 34px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.byline a { color: var(--ink); }
+.standfirst { margin: 0 0 34px; padding-left: 18px; border-left: 2px solid var(--ink); font: italic 400 clamp(19px, .6vw + 16px, 22px)/1.5 var(--serif); color: var(--ink); }
+.heads-up { margin: 0 0 34px; padding: 18px 20px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--hl); }
+.heads-up[hidden] { display: none; }
+.heads-up p { color: var(--ink); }
+.heads-up b { font-weight: 700; }
+.heads-up .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.heads-up .choices a, .heads-up .choices button { padding: 10px 16px; border: 1.5px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); cursor: pointer;
+  font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.heads-up .choices a { background: var(--ink); color: var(--bg); }
+.heads-up .choices :is(a, button):hover { background: var(--ink); color: var(--bg); }
+.prose { font-size: clamp(16.5px, .35vw + 15.2px, 18px); line-height: 1.75; color: var(--soft); overflow-wrap: break-word; }
+.prose p { margin: 0 0 1.1em; }
+.prose a { color: var(--ink); overflow-wrap: anywhere; }
+.prose strong { color: var(--ink); font-weight: 700; }
+.prose h2 { margin: 2.4em 0 .7em; font: 700 1.3em/1.25 var(--serif); color: var(--ink); letter-spacing: -.01em; padding-bottom: .3em; border-bottom: 1px dashed var(--rule); }
+.prose h3 { margin: 2em 0 .5em; font: 700 .8em/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.prose li { margin: .35em 0; }
+.prose li::marker { color: var(--faint); }
+.prose blockquote { margin: 1.6em 0; padding: .1em 0 .1em 1.1em; border-left: 2px solid var(--ink); font-style: italic; color: var(--ink); }
+.prose hr { border: 0; border-top: 1px dashed var(--rule); margin: 2.6em auto; width: 40%; }
+.prose figure { margin: 2.2em 0; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 3px; }
+.prose figure img:is([src*="/photo-"], [src*="/meme-"]) { width: 100%; max-width: 30rem; }
+.prose picture { display: block; }
+.prose figcaption, .prose .caption { margin-top: .7em; font: 400 12px/1.6 var(--mono); color: var(--faint); text-align: center; }
+:root[data-lights="off"] .prose figure img:not([src*="/photo-"]):not([src*="/meme-"]) { filter: invert(1) hue-rotate(180deg); }
+.prose code { font: .82em/1.4 var(--mono); background: var(--hl); border-radius: 4px; padding: .1em .35em; color: var(--ink); overflow-wrap: anywhere; }
+.prose .code-caption { margin: 1.6em 0 .3em; font: 400 12px/1.4 var(--mono); color: var(--faint); text-align: left; }
+.prose .hl { position: relative; margin: 0 0 1.5em; }
+.prose pre { margin: 0 0 1.5em; padding: 14px 16px; overflow-x: auto; background: rgba(255, 255, 255, .32); border-left: 2px solid var(--ink); border-radius: 0 8px 8px 0;
+  font: 13px/1.6 var(--mono); color: var(--ink); tab-size: 4; -webkit-overflow-scrolling: touch; }
+:root[data-lights="off"] .prose pre { background: rgba(240, 195, 215, .06); }
+.prose .hl pre { margin: 0; }
+.prose pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
+.prose .copy { position: absolute; top: 8px; right: 8px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink);
+  font: 700 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; opacity: 0; transition: opacity 150ms; }
+.prose .hl:hover .copy, .prose .copy:focus-visible, .prose .copy.done { opacity: 1; }
+@media (hover: none) { .prose .copy { opacity: .9; } }
+.hl .c, .hl .c1, .hl .cm, .hl .cs, .hl .ch { color: var(--faint); font-style: italic; }
+.hl .k, .hl .kd, .hl .kn, .hl .kr, .hl .kc, .hl .kp, .hl .nb, .hl .bp { color: #7a1745; }
+.hl .kt, .hl .nf, .hl .nc, .hl .fm, .hl .nd, .hl .cp, .hl .cpf, .hl .ne, .hl .nn { color: #2b3f86; }
+.hl .s, .hl .s1, .hl .s2, .hl .sa, .hl .sb, .hl .sc, .hl .se, .hl .si, .hl .sx, .hl .sr { color: #2f5a24; }
+.hl .m, .hl .mi, .hl .mf, .hl .mh, .hl .mo, .hl .mb { color: #8a3d0c; }
+:root[data-lights="off"] .hl :is(.k, .kd, .kn, .kr, .kc, .kp, .nb, .bp) { color: #ff9cc8; }
+:root[data-lights="off"] .hl :is(.kt, .nf, .nc, .fm, .nd, .cp, .cpf, .ne, .nn) { color: #a9c1ff; }
+:root[data-lights="off"] .hl :is(.s, .s1, .s2, .sa, .sb, .sc, .se, .si, .sx, .sr) { color: #a8d8a0; }
+:root[data-lights="off"] .hl :is(.m, .mi, .mf, .mh, .mo, .mb) { color: #f0b080; }
+.hl .err { color: inherit; background: none; border: 0; }
+.table-wrap { margin: 1.8em 0; overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .9em; line-height: 1.45; font-variant-numeric: lining-nums tabular-nums; }
+.prose th { text-align: left; font: 700 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); padding: 10px 14px 10px 8px; border-bottom: 1.5px solid var(--ink); vertical-align: bottom; }
+.prose td { padding: 10px 14px 10px 8px; border-bottom: 1px dashed var(--rule); vertical-align: top; }
+.prose td:first-child, .prose th:first-child { white-space: nowrap; }
+.post-end { margin-top: 50px; padding-top: 18px; border-top: 1.5px solid var(--ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+.post-end a { color: var(--ink); }
+
 /* ---------------------------------------------------------------- the foot */
 .foot-wrap { padding: clamp(96px, 13vw, 150px) 0 calc(36px + env(safe-area-inset-bottom)); }
 .addr { text-align: center; font: 500 15px/1.6 var(--serif); color: var(--ink); }
