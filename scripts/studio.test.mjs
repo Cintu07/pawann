@@ -80,6 +80,13 @@ test("aliases", () => {
   assert.equal(normalizeLang("zsh"), "bash");
   assert.equal(normalizeLang("klingon"), null);
 });
+test("cuda keeps its own tag, and c++ is still detected as c++", () => {
+  assert.equal(normalizeLang("cuda"), "cuda");
+  assert.equal(normalizeLang("cu"), "cuda");
+  assert.equal(detectLanguage("__global__ void k(float* x) { x[threadIdx.x] = 0; }", "cuda").lang, "cuda");
+  assert.notEqual(detectLanguage("#include <vector>\nint main() {\n  std::vector<int> v;\n  v.push_back(1);\n  return 0;\n}").lang, "cuda");
+  assert.equal(fencedBlocks("```cuda\n__global__ void k() {}\n```\n")[0].lang, "cuda");
+});
 
 test("plain text with a rust block in the middle", () => {
   const r = toMarkdown(`here is how i add two numbers.\n\nfn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nthat is all there is to it.`);

@@ -21,7 +21,7 @@ import xml from "highlight.js/lib/languages/xml";
 import yaml from "highlight.js/lib/languages/yaml";
 
 export type Lang =
-  | "rust" | "go" | "typescript" | "javascript" | "python" | "c" | "cpp" | "java" | "sql"
+  | "rust" | "go" | "typescript" | "javascript" | "python" | "c" | "cpp" | "cuda" | "java" | "sql"
   | "bash" | "json" | "yaml" | "toml" | "html" | "css" | "dockerfile" | "diff" | "text";
 
 export const LANGS: { value: Lang; label: string }[] = [
@@ -32,6 +32,7 @@ export const LANGS: { value: Lang; label: string }[] = [
   { value: "python", label: "Python" },
   { value: "c", label: "C" },
   { value: "cpp", label: "C++" },
+  { value: "cuda", label: "CUDA" },
   { value: "java", label: "Java" },
   { value: "sql", label: "SQL" },
   { value: "bash", label: "Shell" },
@@ -47,7 +48,7 @@ export const LANGS: { value: Lang; label: string }[] = [
 
 const HLJS_NAME: Record<Exclude<Lang, "text">, string> = {
   rust: "rust", go: "go", typescript: "typescript", javascript: "javascript", python: "python",
-  c: "c", cpp: "cpp", java: "java", sql: "sql", bash: "bash", json: "json", yaml: "yaml",
+  c: "c", cpp: "cpp", cuda: "cpp", java: "java", sql: "sql", bash: "bash", json: "json", yaml: "yaml",
   toml: "ini", html: "xml", css: "css", dockerfile: "dockerfile", diff: "diff",
 };
 
@@ -60,7 +61,8 @@ for (const [name, def] of registered) {
   if (!hljs.getLanguage(name)) hljs.registerLanguage(name, def);
 }
 
-const BY_HLJS = Object.fromEntries(Object.entries(HLJS_NAME).map(([lang, name]) => [name, lang])) as Record<string, Lang>;
+// cuda is colored with the c++ grammar but is never a detection result: code that looks like c++ stays c++
+const BY_HLJS = Object.fromEntries(Object.entries(HLJS_NAME).filter(([lang]) => lang !== "cuda").map(([lang, name]) => [name, lang])) as Record<string, Lang>;
 
 const ALIASES: Record<string, Lang> = {
   rust: "rust", rs: "rust",
@@ -70,6 +72,7 @@ const ALIASES: Record<string, Lang> = {
   python: "python", py: "python", python3: "python", py3: "python",
   c: "c", h: "c",
   cpp: "cpp", "c++": "cpp", cc: "cpp", cxx: "cpp", hpp: "cpp", hh: "cpp", cplusplus: "cpp",
+  cuda: "cuda", cu: "cuda", cuh: "cuda",
   java: "java",
   sql: "sql", postgres: "sql", postgresql: "sql", mysql: "sql", sqlite: "sql", psql: "sql",
   bash: "bash", sh: "bash", shell: "bash", zsh: "bash", console: "bash", terminal: "bash", shellscript: "bash", fish: "bash",
@@ -89,7 +92,7 @@ export function normalizeLang(tag?: string | null): Lang | null {
 }
 
 const CODE_EXT = new Set([
-  "rs", "go", "ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs", "py", "c", "h", "cpp", "cc", "cxx", "hpp", "hh",
+  "rs", "go", "ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs", "py", "c", "h", "cpp", "cc", "cxx", "hpp", "hh", "cu", "cuh",
   "java", "sql", "sh", "bash", "zsh", "json", "jsonc", "yaml", "yml", "toml", "css", "scss", "diff", "patch",
 ]);
 
