@@ -9,7 +9,7 @@
 :root {
   color-scheme: light;
   --bg: #d89dbb; --ink: #141114; --soft: rgba(20, 17, 20, .86); --faint: rgba(20, 17, 20, .75); --rule: rgba(20, 17, 20, .42);
-  --hl: rgba(255, 255, 255, .3); --grain: .12;
+  --hl: rgba(255, 255, 255, .3); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .066 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --rec-vinyl: #141114; --rec-label: #f3e6ec; --rec-hole: #141114; --rec-note: #141114; --rec-arm: #141114; --rec-hint: #141114;
   --serif: "Noto Serif", Georgia, "Times New Roman", serif;
   --mono: "Space Mono", ui-monospace, Consolas, monospace;
@@ -19,17 +19,16 @@
 :root[data-lights="off"] {
   color-scheme: dark;
   --bg: #161114; --ink: #f0c3d7; --soft: rgba(240, 195, 215, .86); --faint: rgba(240, 195, 215, .72); --rule: rgba(240, 195, 215, .3);
-  --hl: rgba(240, 195, 215, .1); --grain: .06;
+  --hl: rgba(240, 195, 215, .1); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --rec-vinyl: #050405; --rec-label: #d89dbb; --rec-hole: #161114; --rec-note: #f0c3d7; --rec-arm: #f0c3d7; --rec-hint: #f0c3d7;
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip;
+html { background: var(--grain) var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip;
   transition: background-color 450ms var(--ease), color 450ms var(--ease); }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip;
   font: 400 clamp(15.5px, .3vw + 14.3px, 17px)/1.72 var(--serif); color: var(--soft);
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-kerning: normal; font-variant-numeric: oldstyle-nums; }
-body::before { content: ""; position: fixed; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: var(--grain); pointer-events: none; z-index: 70; }
 main { flex: 1 0 auto; }
 ::selection { background: var(--ink); color: var(--bg); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -46,14 +45,15 @@ hr { border: 0; border-top: 1.5px solid var(--ink); margin: 28px 0; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; padding: 20px 0;
   font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .bar a { text-decoration: none; }
-.bar .home-i { display: grid; place-items: center; width: 34px; height: 34px; margin-left: -6px; border-radius: 50%; color: var(--ink); transition: background-color 200ms; }
-.bar .home-i:hover, .bar .home-i[aria-current="page"] { background: var(--hl); }
-.bar .home-i svg { width: 20px; height: 20px; }
+.bar .home-i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid var(--ink); border-radius: 50%; color: var(--ink); position: relative; transition: background-color 200ms, color 200ms; }
+.bar .home-i::before { content: ""; position: absolute; inset: -8px; }
+.bar .home-i:hover { background: var(--ink); color: var(--bg); }
+.bar .home-i svg { width: 16px; height: 16px; }
 .bar nav { display: flex; align-items: center; gap: 2px 20px; flex-wrap: wrap; }
 .bar nav a { position: relative; padding: 8px 0; white-space: nowrap; }
 .bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 280ms var(--ease); }
 .bar nav a:hover::after, .bar nav a[aria-current="page"]::after { transform: scaleX(1); }
-.lights { flex: none; width: 26px; height: 26px; margin-left: 2px; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; cursor: pointer;
+.lights { flex: none; width: 30px; height: 30px; margin-left: 2px; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; cursor: pointer;
   background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); transition: transform 600ms var(--ease); -webkit-tap-highlight-color: transparent; position: relative; }
 .lights::before { content: ""; position: absolute; inset: -9px; }
 .lights:hover { transform: rotate(-35deg); }
@@ -82,7 +82,7 @@ hr { border: 0; border-top: 1.5px solid var(--ink); margin: 28px 0; }
 .intro p + p { margin-top: .85em; }
 
 /* ---------------------------------------------------------------- sections */
-.sec { position: relative; padding-top: clamp(96px, 13vw, 150px); }
+.sec { position: relative; padding-top: clamp(96px, 13vw, 150px); content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .head { text-align: center; }
 .word { margin-top: 8px; font: 500 clamp(52px, 9vw, 76px)/1.02 var(--serif); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
 h1.word { font-size: clamp(64px, 13vw, 112px); }
@@ -276,9 +276,11 @@ html.swapping { cursor: progress; }
 
 
 @media (max-width: 600px) {
-  .bar { padding: 14px 0 8px; }
-  .bar { flex-wrap: nowrap; }
-  .bar nav { justify-content: flex-end; gap: 2px 12px; letter-spacing: .03em; }
+  /* all six items share the spacing: the nav box steps aside so its links sit in the bar row itself */
+  .bar { flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; padding: 16px 0 10px; }
+  .bar nav { display: contents; letter-spacing: .03em; }
+  .bar nav a { padding: 9px 0; }
+  .lights { margin-left: 0; }
   .ink { height: calc(var(--h) * .74); }
   .row, .role .rh { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 10px; }
   .row .d, .role .rh .d { grid-column: 2; text-align: left; }
@@ -287,12 +289,12 @@ html.swapping { cursor: progress; }
   .foot { flex-wrap: wrap; }
   .qr { width: 64px; height: 64px; }
 }
-@media (max-width: 380px) { .bar nav { gap: 2px 9px; letter-spacing: 0; } .bar .home-i { width: 30px; } }
+@media (max-width: 380px) { .bar nav { letter-spacing: 0; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
 @media print {
-  body::before, .bar nav, .lights { display: none; }
+  .bar nav, .lights { display: none; }
   html { background: #fff; }
 }

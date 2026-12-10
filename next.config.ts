@@ -6,7 +6,22 @@ const BLOG = "https://cintu07.github.io";
 // serve them at clean urls, ahead of the old app routes. /sandbox, /lab and /api stay next.js.
 const PAGES = ["now", "made", "open-source"];   // /words and /words/<slug> are routes, filled from the blog
 
+// files whose contents never change under the same name are cached for a year. the drawings, the track
+// and the share card can change, so browsers keep them a month and refresh in the background after that
+const YEAR = "public, max-age=31536000, immutable";
+const MONTH = "public, max-age=2592000, stale-while-revalidate=604800";
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: YEAR }] },
+      // the pages link it as style.css?v=<hash of the css>, so a new stylesheet gets a new address
+      { source: "/site/style.css", headers: [{ key: "Cache-Control", value: YEAR }] },
+      { source: "/art/:path*", headers: [{ key: "Cache-Control", value: MONTH }] },
+      { source: "/bg-music.mp3", headers: [{ key: "Cache-Control", value: MONTH }] },
+      { source: "/og-pink.png", headers: [{ key: "Cache-Control", value: MONTH }] },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
