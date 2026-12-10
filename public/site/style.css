@@ -83,8 +83,9 @@ hr { border: 0; border-top: 1.5px solid var(--ink); margin: 28px 0; }
 
 /* the plate under the hero: a painting at the size orichalcum uses for its own, 3:2 and nothing cropped */
 .plate { max-width: 640px; margin: clamp(30px, 6vw, 70px) auto 0; }
+.plate + .intro { max-width: 640px; margin: clamp(28px, 3.5vw, 38px) auto 0; font-size: clamp(16.5px, .35vw + 15.4px, 18px); line-height: 1.8; }
+.plate + .intro p + p { margin-top: 1em; }
 .plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; box-shadow: 0 24px 48px -32px rgba(20, 17, 20, .65); }
-.plate figcaption { margin-top: 12px; text-align: center; }
 
 /* ---------------------------------------------------------------- sections */
 .sec { position: relative; padding-top: clamp(96px, 13vw, 150px); content-visibility: auto; contain-intrinsic-size: auto 900px; }
@@ -100,6 +101,7 @@ h1.word { font-size: clamp(64px, 13vw, 112px); }
 @media (min-width: 1080px) {
   .col { width: min(100% - 2 * var(--pad), 1140px); }
   .hero, .intro { max-width: 760px; margin-inline: auto; }
+  .plate + .intro { max-width: 640px; }
   .sec { display: grid; grid-template-columns: 360px minmax(0, 1fr); column-gap: clamp(56px, 6vw, 96px); align-items: start; }
   .sec > .side { position: sticky; top: 28px; }
   .sec > .cut { display: none; }
