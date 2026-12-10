@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
       { source: "/site/style.css", headers: [{ key: "Cache-Control", value: YEAR }] },
       { source: "/art/:path*", headers: [{ key: "Cache-Control", value: MONTH }] },
       { source: "/bg-music.mp3", headers: [{ key: "Cache-Control", value: MONTH }] },
-      { source: "/og-pink.png", headers: [{ key: "Cache-Control", value: MONTH }] },
+      { source: "/og-ink.png", headers: [{ key: "Cache-Control", value: MONTH }] },
     ];
   },
   async rewrites() {
