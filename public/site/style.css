@@ -81,6 +81,11 @@ hr { border: 0; border-top: 1.5px solid var(--ink); margin: 28px 0; }
 .intro { margin-top: clamp(34px, 5vw, 50px); font-size: clamp(16.5px, .45vw + 15px, 19px); line-height: 1.68; color: var(--ink); text-wrap: pretty; }
 .intro p + p { margin-top: .85em; }
 
+/* the plate under the hero: a painting at the size orichalcum uses for its own, 3:2 and nothing cropped */
+.plate { max-width: 640px; margin: clamp(30px, 6vw, 70px) auto 0; }
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; box-shadow: 0 24px 48px -32px rgba(20, 17, 20, .65); }
+.plate figcaption { margin-top: 12px; text-align: center; }
+
 /* ---------------------------------------------------------------- sections */
 .sec { position: relative; padding-top: clamp(96px, 13vw, 150px); content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .head { text-align: center; }
@@ -106,7 +111,6 @@ h1.word { font-size: clamp(64px, 13vw, 112px); }
   .hi .hi-mail { justify-content: flex-start; }
   .hi .links { justify-content: flex-start; gap: 4px 32px; }
   .hi .hi-where { text-align: left; }
-  .foot-wrap .addr { text-align: left; }
 }
 
 /* rows: numbered, a title, a date, and a line under it */
@@ -230,7 +234,9 @@ a.row:hover .t::after, a.row:focus-visible .t::after { opacity: 1; transform: tr
 .post-end a { color: var(--ink); }
 
 /* ---------------------------------------------------------------- the foot */
-.foot-wrap { padding: clamp(96px, 13vw, 150px) 0 calc(36px + env(safe-area-inset-bottom)); }
+.foot-art { padding: clamp(96px, 13vw, 150px) 0 calc(28px + env(safe-area-inset-bottom)); }
+.foot-art .lake { display: block; width: 100%; aspect-ratio: 1710 / 687; background: var(--ink);
+  -webkit-mask: url(/art/footer-lake.svg) center / contain no-repeat; mask: url(/art/footer-lake.svg) center / contain no-repeat; }
 .addr { text-align: center; font: 500 15px/1.6 var(--serif); color: var(--ink); }
 .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
 .wm { font: 700 clamp(36px, 8vw, 58px)/.85 var(--mono); letter-spacing: .08em; color: var(--ink); text-decoration: none; }
