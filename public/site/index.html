@@ -24,6 +24,7 @@
 <p class="k"><span aria-hidden="true">Y&#8226;ur engineer is</span><span class="sr">Your engineer is</span></p>
 <h1 class="name" id="name">pavan<svg class="scrib" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 50 5, 92 17, 140 10 S 230 4, 296 12 M 196 16 C 228 12, 262 15, 288 17"/></svg></h1>
 <p class="ro">[cintu07]</p>
+<p class="born" data-visitors hidden></p>
 <div class="pic"><span class="ink" aria-hidden="true" style="--h:300px;aspect-ratio:289/323;--src:url(/art/wizard.webp)"></span></div>
 </section>
 <figure class="plate"><img src="/art/plate-desprez-flat-1600.webp" srcset="/art/plate-desprez-flat-800.webp 800w, /art/plate-desprez-flat-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 640px" width="1600" height="1067" loading="lazy" decoding="async" alt="louis jean desprez, monument for the temple of immortality. gilded chariots and riders on a stone plinth under a vaulted hall"></figure>
@@ -215,6 +216,23 @@
   if (!slow) idle(() => document.querySelectorAll("[data-nav] a").forEach(a => { const u = ours(a); if (u && u.pathname !== location.pathname) load(u.pathname).catch(() => {}); }));
 
   
+  /* the visitor count under the name. the page posts once per tab session and the server counts each person
+     once (cookie, plus a day's hash for browsers without cookies). page swaps reuse the number */
+  let visitors = null;
+  const showVisitors = () => {
+    const el = document.querySelector("[data-visitors]");
+    if (!el || typeof visitors !== "number") return;
+    el.textContent = visitors.toLocaleString("en-US") + " visitors";
+    el.hidden = false;
+  };
+  on(showVisitors);
+  {
+    const counted = store("sessionStorage", "pink-counted") === "1";
+    fetch("/api/visit", { method: counted ? "GET" : "POST", credentials: "same-origin", cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && typeof d.visitors === "number") { visitors = d.visitors; store("sessionStorage", "pink-counted", "1"); showVisitors(); } })
+      .catch(() => {});
+  }
   /* a post read here: the first time, ask whether to read it here or on the blog */
   on(() => {
     const box = document.querySelector(".heads-up");

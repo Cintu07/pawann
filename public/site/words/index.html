@@ -203,6 +203,23 @@
   if (!slow) idle(() => document.querySelectorAll("[data-nav] a").forEach(a => { const u = ours(a); if (u && u.pathname !== location.pathname) load(u.pathname).catch(() => {}); }));
 
   
+  /* the visitor count under the name. the page posts once per tab session and the server counts each person
+     once (cookie, plus a day's hash for browsers without cookies). page swaps reuse the number */
+  let visitors = null;
+  const showVisitors = () => {
+    const el = document.querySelector("[data-visitors]");
+    if (!el || typeof visitors !== "number") return;
+    el.textContent = visitors.toLocaleString("en-US") + " visitors";
+    el.hidden = false;
+  };
+  on(showVisitors);
+  {
+    const counted = store("sessionStorage", "pink-counted") === "1";
+    fetch("/api/visit", { method: counted ? "GET" : "POST", credentials: "same-origin", cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && typeof d.visitors === "number") { visitors = d.visitors; store("sessionStorage", "pink-counted", "1"); showVisitors(); } })
+      .catch(() => {});
+  }
   /* a post read here: the first time, ask whether to read it here or on the blog */
   on(() => {
     const box = document.querySelector(".heads-up");
