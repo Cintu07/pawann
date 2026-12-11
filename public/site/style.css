@@ -85,7 +85,7 @@ hr { border: 0; border-top: 1.5px solid var(--ink); margin: 28px 0; }
 .plate { max-width: 640px; margin: clamp(30px, 6vw, 70px) auto 0; }
 .plate + .intro { max-width: 640px; margin: clamp(28px, 3.5vw, 38px) auto 0; font-size: clamp(16.5px, .35vw + 15.4px, 18px); line-height: 1.8; }
 .plate + .intro p + p { margin-top: 1em; }
-.plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; box-shadow: 0 24px 48px -32px rgba(20, 17, 20, .65); }
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 2px; }
 
 /* ---------------------------------------------------------------- sections */
 .sec { position: relative; padding-top: clamp(96px, 13vw, 150px); content-visibility: auto; contain-intrinsic-size: auto 900px; }
