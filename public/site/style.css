@@ -8,9 +8,9 @@
 
 :root {
   color-scheme: light;
-  --bg: #9b1b30; --ink: #fbeeda; --soft: rgba(251, 238, 218, .88); --faint: rgba(251, 238, 218, .78); --rule: rgba(251, 238, 218, .42);
-  --hl: rgba(24, 4, 9, .26); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .066 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --rec-vinyl: #1a070b; --rec-label: #f7e6d2; --rec-hole: #1a070b; --rec-note: #fbeeda; --rec-arm: #fbeeda; --rec-hint: #fbeeda;
+  --bg: #d89dbb; --ink: #141114; --soft: rgba(20, 17, 20, .86); --faint: rgba(20, 17, 20, .75); --rule: rgba(20, 17, 20, .42);
+  --hl: rgba(255, 255, 255, .3); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .066 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --rec-vinyl: #141114; --rec-label: #f3e6ec; --rec-hole: #141114; --rec-note: #141114; --rec-arm: #141114; --rec-hint: #141114;
   --serif: "Noto Serif", Georgia, "Times New Roman", serif;
   --mono: "Space Mono", ui-monospace, Consolas, monospace;
   --ease: cubic-bezier(.22, .7, .2, 1);
@@ -18,9 +18,9 @@
 }
 :root[data-lights="off"] {
   color-scheme: dark;
-  --bg: #150a0d; --ink: #f3d4cc; --soft: rgba(243, 212, 204, .86); --faint: rgba(243, 212, 204, .74); --rule: rgba(243, 212, 204, .3);
-  --hl: rgba(243, 212, 204, .1); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --rec-vinyl: #050304; --rec-label: #9b1b30; --rec-hole: #150a0d; --rec-note: #f3d4cc; --rec-arm: #f3d4cc; --rec-hint: #f3d4cc;
+  --bg: #161114; --ink: #f0c3d7; --soft: rgba(240, 195, 215, .86); --faint: rgba(240, 195, 215, .72); --rule: rgba(240, 195, 215, .3);
+  --hl: rgba(240, 195, 215, .1); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --rec-vinyl: #050405; --rec-label: #d89dbb; --rec-hole: #161114; --rec-note: #f0c3d7; --rec-arm: #f0c3d7; --rec-hint: #f0c3d7;
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -81,11 +81,11 @@ hr { border: 0; border-top: 1.5px solid var(--ink); margin: 28px 0; }
 .intro { margin-top: clamp(34px, 5vw, 50px); font-size: clamp(16.5px, .45vw + 15px, 19px); line-height: 1.68; color: var(--ink); text-wrap: pretty; }
 .intro p + p { margin-top: .85em; }
 
-/* the plate under the hero: a painting at the width orichalcum uses for its own, whole and nothing cropped */
+/* the plate under the hero: a painting at the size orichalcum uses for its own, 3:2 and nothing cropped */
 .plate { max-width: 640px; margin: clamp(30px, 6vw, 70px) auto 0; }
 .plate + .intro { max-width: 640px; margin: clamp(28px, 3.5vw, 38px) auto 0; font-size: clamp(16.5px, .35vw + 15.4px, 18px); line-height: 1.8; }
 .plate + .intro p + p { margin-top: 1em; }
-.plate img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 2px; }
 
 /* ---------------------------------------------------------------- sections */
 .sec { position: relative; padding-top: clamp(96px, 13vw, 150px); content-visibility: auto; contain-intrinsic-size: auto 900px; }
@@ -199,10 +199,8 @@ a.row:hover .t::after, a.row:focus-visible .t::after { opacity: 1; transform: tr
 .prose figure img:is([src*="/photo-"], [src*="/meme-"]) { width: 100%; max-width: 30rem; }
 .prose picture { display: block; }
 .prose figcaption, .prose .caption { margin-top: .7em; font: 400 12px/1.6 var(--mono); color: var(--faint); text-align: center; }
-/* the transparent ink drawings are dark ink: turn them to light ink on royal red and with the lights off.
-   figures with screenshots inside come with a day copy and a night copy, which keep their own colours */
-.prose figure img:not([src*="/photo-"]):not([src*="/meme-"]):not([src*="-gallery"]):not(.for-night) { filter: invert(1) hue-rotate(180deg); }
-.prose figure .for-day img { filter: none; }
+:root[data-lights="off"] .prose figure img:not([src*="/photo-"]):not([src*="/meme-"]):not([src*="-gallery"]):not(.for-night) { filter: invert(1) hue-rotate(180deg); }
+/* figures with screenshots inside come with a night copy; one of the pair shows */
 .prose .for-day { display: block; }
 .prose .for-night { display: none; }
 :root[data-lights="off"] .prose .for-day { display: none; }
@@ -210,9 +208,9 @@ a.row:hover .t::after, a.row:focus-visible .t::after { opacity: 1; transform: tr
 .prose code { font: .82em/1.4 var(--mono); background: var(--hl); border-radius: 4px; padding: .1em .35em; color: var(--ink); overflow-wrap: anywhere; }
 .prose .code-caption { margin: 1.6em 0 .3em; font: 400 12px/1.4 var(--mono); color: var(--faint); text-align: left; }
 .prose .hl { position: relative; margin: 0 0 1.5em; }
-.prose pre { margin: 0 0 1.5em; padding: 14px 16px; overflow-x: auto; background: rgba(24, 4, 9, .26); border-left: 2px solid var(--ink); border-radius: 0 8px 8px 0;
+.prose pre { margin: 0 0 1.5em; padding: 14px 16px; overflow-x: auto; background: rgba(255, 255, 255, .32); border-left: 2px solid var(--ink); border-radius: 0 8px 8px 0;
   font: 13px/1.6 var(--mono); color: var(--ink); tab-size: 4; -webkit-overflow-scrolling: touch; }
-:root[data-lights="off"] .prose pre { background: rgba(243, 212, 204, .06); }
+:root[data-lights="off"] .prose pre { background: rgba(240, 195, 215, .06); }
 .prose .hl pre { margin: 0; }
 .prose pre code { background: none; padding: 0; font: inherit; overflow-wrap: normal; }
 .prose .copy { position: absolute; top: 8px; right: 8px; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink);
@@ -220,10 +218,10 @@ a.row:hover .t::after, a.row:focus-visible .t::after { opacity: 1; transform: tr
 .prose .hl:hover .copy, .prose .copy:focus-visible, .prose .copy.done { opacity: 1; }
 @media (hover: none) { .prose .copy { opacity: .9; } }
 .hl .c, .hl .c1, .hl .cm, .hl .cs, .hl .ch { color: var(--faint); font-style: italic; }
-.hl .k, .hl .kd, .hl .kn, .hl .kr, .hl .kc, .hl .kp, .hl .nb, .hl .bp { color: #ffd28f; }
-.hl .kt, .hl .nf, .hl .nc, .hl .fm, .hl .nd, .hl .cp, .hl .cpf, .hl .ne, .hl .nn { color: #bcd3ff; }
-.hl .s, .hl .s1, .hl .s2, .hl .sa, .hl .sb, .hl .sc, .hl .se, .hl .si, .hl .sx, .hl .sr { color: #c2e6a8; }
-.hl .m, .hl .mi, .hl .mf, .hl .mh, .hl .mo, .hl .mb { color: #ffbe99; }
+.hl .k, .hl .kd, .hl .kn, .hl .kr, .hl .kc, .hl .kp, .hl .nb, .hl .bp { color: #7a1745; }
+.hl .kt, .hl .nf, .hl .nc, .hl .fm, .hl .nd, .hl .cp, .hl .cpf, .hl .ne, .hl .nn { color: #2b3f86; }
+.hl .s, .hl .s1, .hl .s2, .hl .sa, .hl .sb, .hl .sc, .hl .se, .hl .si, .hl .sx, .hl .sr { color: #2f5a24; }
+.hl .m, .hl .mi, .hl .mf, .hl .mh, .hl .mo, .hl .mb { color: #8a3d0c; }
 :root[data-lights="off"] .hl :is(.k, .kd, .kn, .kr, .kc, .kp, .nb, .bp) { color: #ff9cc8; }
 :root[data-lights="off"] .hl :is(.kt, .nf, .nc, .fm, .nd, .cp, .cpf, .ne, .nn) { color: #a9c1ff; }
 :root[data-lights="off"] .hl :is(.s, .s1, .s2, .sa, .sb, .sc, .se, .si, .sx, .sr) { color: #a8d8a0; }
