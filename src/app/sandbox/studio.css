@@ -8,7 +8,7 @@
 @font-face { font-family: "CMU Typewriter"; src: url("/fonts/blog/cmunit.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Cascadia Code"; src: url("/fonts/blog/cascadia-code.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
-/* the sandbox chrome is pink, like the new site: black ink on pink paper, noto serif and space mono.
+/* the sandbox chrome is royal red, like the portfolio: cream ink on royal red paper, noto serif and space mono.
    the colour tokens tailwind uses are css variables, so the palette is swapped on this one wrapper */
 @font-face { font-family: "Noto Serif"; src: url("/fonts/pink/noto-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Noto Serif"; src: url("/fonts/pink/noto-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
@@ -18,17 +18,17 @@
 
 .studio-pink {
   color-scheme: light;
-  --bg: #d89dbb;
-  --surface: #e9c6d6;
-  --surface-2: #cc8aab;
-  --ink: #141114;
-  --ink-soft: #2f252b;
-  --ink-faint: #45343e;
-  --gold: #6a1740;
-  --gold-bright: #6a1740;
-  --rule: rgba(20, 17, 20, 0.22);
-  --rule-strong: rgba(20, 17, 20, 0.45);
-  --removed: #7c0a1e;
+  --bg: #9b1b30;
+  --surface: #b33a4c;
+  --surface-2: #7d1426;
+  --ink: #fbeeda;
+  --ink-soft: #f0dac6;
+  --ink-faint: #dfc0ae;
+  --gold: #ffd28f;
+  --gold-bright: #ffd28f;
+  --rule: rgba(251, 238, 218, 0.22);
+  --rule-strong: rgba(251, 238, 218, 0.45);
+  --removed: #ffb3a6;
   /* tailwind's tokens are resolved on :root, so they are pointed at the pink values again here */
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -48,17 +48,17 @@
 }
 :root[data-lights="off"] .studio-pink {
   color-scheme: dark;
-  --bg: #161114;
-  --surface: #1f181c;
-  --surface-2: #2c2128;
-  --ink: #f0c3d7;
-  --ink-soft: #dcb1c4;
-  --ink-faint: #b88ea2;
-  --gold: #ff9cc8;
-  --gold-bright: #ff9cc8;
-  --rule: rgba(240, 195, 215, 0.16);
-  --rule-strong: rgba(240, 195, 215, 0.34);
-  --removed: #ff8f9e;
+  --bg: #150a0d;
+  --surface: #221216;
+  --surface-2: #2e181d;
+  --ink: #f3d4cc;
+  --ink-soft: #e0bcb4;
+  --ink-faint: #bf958f;
+  --gold: #ffb3a2;
+  --gold-bright: #ffb3a2;
+  --rule: rgba(243, 212, 204, 0.16);
+  --rule-strong: rgba(243, 212, 204, 0.34);
+  --removed: #ff9a97;
 }
 .studio-pink ::selection { background: var(--ink); color: var(--bg); }
 .studio-pink :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
