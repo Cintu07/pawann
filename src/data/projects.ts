@@ -48,9 +48,9 @@ export const projects: Project[] = [
   {
     name: "strata",
     description:
-      "an inference engine for a 200b mixture of experts model on a 16gb laptop, where nvme sits on the critical path of every token and not just the cold start. two mechanisms, predicting which experts are needed several layers ahead, and scheduling prefill around experts rather than around layers. everyone else assumes the hot set eventually fits in ram.",
+      "research toward an inference engine for a 200b mixture of experts model on a 16gb laptop, where nvme sits on the critical path of every token and not just the cold start. the idea rests on two mechanisms, predicting which experts are needed several layers ahead, and scheduling prefill around experts rather than around layers. everyone else assumes the hot set eventually fits in ram.",
     short:
-      "200b mixture of experts on a 16gb laptop, with nvme on the critical path of every token.",
+      "research toward a 200b mixture of experts on a 16gb laptop, with nvme on the critical path of every token.",
     url: "https://github.com/Cintu07/strata",
     stars: 0,
     stack: ["rust", "moe", "nvme", "inference"],

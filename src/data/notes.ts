@@ -21,8 +21,8 @@ export const featured: string[] = [
   "HelixDB/helix-db#1050",
   "rux-lang/Rux#34",
   "supermemoryai/supermemory#1164",
-  // still in review
   "luminal-ai/luminal#711",
+  // still in review
   "supermemoryai/company-brain#28",
 ]
 
@@ -111,8 +111,8 @@ export const projectCopy: Record<
   },
   strata: {
     description:
-      "an inference engine for a 200b mixture of experts model on a 16gb laptop, where nvme sits on the critical path of every token and not just the cold start. two mechanisms: predicting which experts are needed several layers ahead, and scheduling prefill around experts rather than around layers.",
-    short: "200b mixture of experts on a 16gb laptop, nvme on the critical path of every token.",
+      "research toward an inference engine for a 200b mixture of experts model on a 16gb laptop, where nvme sits on the critical path of every token and not just the cold start. the idea rests on two mechanisms: predicting which experts are needed several layers ahead, and scheduling prefill around experts rather than around layers.",
+    short: "research toward a 200b mixture of experts on a 16gb laptop, nvme on the critical path of every token.",
     stack: ["rust", "moe", "nvme"],
     state: "wip",
   },
